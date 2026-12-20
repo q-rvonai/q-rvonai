@@ -302,12 +302,6 @@ section h3[id], .versions > li { scroll-margin-top: 6rem; }
 
 /* Search, page format and theme, top right */
 .tools { position: fixed; top: 12px; right: 12px; z-index: 5; display: flex; align-items: center; gap: 6px; background: var(--bg); border-radius: 6px; }
-.look { display: flex; }
-.look button { height: 40px; display: flex; align-items: center; gap: .45rem; padding: 0 .8rem; border: 1px solid var(--fg); background: var(--bg); font-family: var(--hand); line-height: 1; }
-.look button + button { border-left: 0; }
-.look svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.look button:hover { color: var(--red); }
-.look button[aria-pressed=true] { background: var(--fg); color: var(--bg); }
 
 /* This month, at the top of the overview */
 .lead-story { margin-top: 2.4rem; padding: 1.8rem 2rem; }
@@ -334,7 +328,6 @@ section h3[id], .versions > li { scroll-margin-top: 6rem; }
 .home svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .updated { margin: .6rem 0 0; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 2rem; margin-top: 4rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: .88rem; color: var(--muted); }
-.look button { width: 40px; padding: 0; justify-content: center; }
 
 /* Contents: a fixed pane on the left when there is room; the links at the top of the tab otherwise */
 .toc { display: none; }
@@ -365,16 +358,30 @@ section h3[id], .versions > li { scroll-margin-top: 6rem; }
 .sign svg { display: block; margin-left: auto; width: 54px; height: auto; fill: var(--fg); }
 .sign + .foot { margin-top: 1rem; }
 
+/* Format toggle (same kind of button as the theme toggle) and Substack links */
+.look { width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 6px; background: var(--bg); color: var(--link); }
+.look:hover { color: var(--red); }
+.look svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.look .to-hand, :root[data-look="simple"] .look .to-simple { display: none; }
+:root[data-look="simple"] .look .to-hand { display: block; }
+.tabs .out { color: var(--link); }
+.tabs .out span { margin-left: .3rem; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: .85rem; }
+.sub-icon { display: none; }
+@media (max-width: 1000px) { .tabs .out { display: none; } .sub-icon { display: grid; } }
+.toc a.out { margin-top: 1.4rem; padding-left: 0; border-left: 0; color: var(--link); }
+.toc a.out:hover, .tabs .out:hover { color: var(--red); }
+
 </style>
 </head>
 <body>
 <div class="tools">
 <a class="home" href="#overview" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5M6 9.8V20h4.5v-5.5h3V20H18V9.8"/></svg></a>
+<a class="home sub-icon" href="https://rvbit.substack.com/" target="_blank" rel="noopener" aria-label="RV Bit on Substack" title="RV Bit on Substack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14M5 8.5h14M5 12.5v7.5l7-4 7 4v-7.5z"/></svg></a>
 <button class="find" id="find" type="button" aria-label="Search this page" title="Search (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
-<div class="look" role="group" aria-label="Page format">
-  <button type="button" data-look="hand" aria-label="Hand-Drawn" title="Hand-Drawn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L16.6 4a2 2 0 0 1 2.9 0l.6.6a2 2 0 0 1 0 2.9L8.6 18.9zM14.6 6l3.4 3.4"/></svg></button>
-  <button type="button" data-look="simple" aria-label="Simple" title="Simple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4l16 16zM8.5 15.5v-4l4 4z"/></svg></button>
-</div>
+<button class="look" type="button">
+  <svg class="to-simple" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4l16 16zM8.5 15.5v-4l4 4z"/></svg>
+  <svg class="to-hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L16.6 4a2 2 0 0 1 2.9 0l.6.6a2 2 0 0 1 0 2.9L8.6 18.9zM14.6 6l3.4 3.4"/></svg>
+</button>
 <button class="toggle" type="button" aria-label="Switch between light and dark theme">
   <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A9 9 0 0 1 9.5 3a9 9 0 1 0 11.5 11.5z"/></svg>
   <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM4 5.4 5.4 4l2.8 2.8-1.4 1.4zM15.8 17.2l1.4-1.4L20 18.6 18.6 20zM4 18.6l2.8-2.8 1.4 1.4L5.4 20zM15.8 6.8 18.6 4 20 5.4l-2.8 2.8z"/></svg>
@@ -389,7 +396,7 @@ section h3[id], .versions > li { scroll-margin-top: 6rem; }
 
 <a class="logo" href="#overview" aria-label="RV on AI: home" title="RV on AI"><svg viewBox="-358 -991 1612 1612" aria-hidden="true"><circle cx="448" cy="-185" r="806"/><g transform="translate(0) scale(1 -1)"><path class="ink" d="M185 -26Q148 -26 125 -6Q102 13 102 46Q102 74 116 106Q130 138 144 169Q159 200 159 224Q159 247 144 262Q129 278 109 288Q87 233 60 182Q32 130 15 101L0 130Q14 156 37 204Q60 252 81 311Q71 321 71 338Q71 364 87 387Q103 410 118 410Q130 410 136 396Q141 383 141 378Q141 373 136 360Q132 347 130 341Q131 330 148 320Q164 309 185 295Q206 281 222 260Q238 239 238 207Q238 178 225 148Q212 118 199 92Q186 66 186 47Q186 33 194 28Q201 24 211 24Q235 24 261 38Q287 53 312 76Q337 99 356 124Q375 150 385 171L409 153Q390 110 354 68Q318 27 274 0Q230 -26 185 -26Z"/><path class="ink" transform="translate(363)" d="M74 -39Q37 -39 22 -6Q8 28 8 81Q8 92 9 120Q10 149 12 200Q13 230 18 241Q24 252 50 252Q74 252 78 242Q83 233 83 204Q83 174 80 140Q78 106 78 74Q78 43 81 28Q84 14 96 14Q114 14 135 34Q156 53 178 84Q199 114 218 150Q238 185 253 218Q255 286 269 309Q283 332 305 332Q330 332 339 316Q348 300 348 288Q348 273 340 261Q332 249 324 228Q316 207 316 164Q316 150 318 134Q321 117 330 106Q340 94 359 94Q379 94 398 110Q416 127 437 168L448 159Q425 104 396 82Q368 60 342 60Q309 60 288 86Q268 113 257 153Q233 108 202 64Q172 20 139 -10Q106 -39 74 -39Z"/><path class="dot" transform="translate(773)" d="M72 -10Q48 -10 38 2Q28 15 28 28Q28 39 38 52Q48 64 63 72Q78 81 91 81Q102 81 113 74Q124 68 124 50Q124 42 118 28Q112 13 100 2Q89 -10 72 -10Z"/></g></svg><span>On AI <i>...</i></span></a>
 <main>
-<nav class="tabs" id="tabs" aria-label="Parts of this page"><a href="#overview">Overview</a><a href="#models">Models</a><a href="#breakthroughs">Breakthroughs</a><a href="#incidents">Incidents</a></nav>
+<nav class="tabs" id="tabs" aria-label="Parts of this page"><a href="#overview">Overview</a><a href="#models">Models</a><a href="#breakthroughs">Breakthroughs</a><a href="#incidents">Incidents</a><a class="out" href="https://rvbit.substack.com/" target="_blank" rel="noopener">Substack <span aria-hidden="true">↗</span></a></nav>
 <div class="panel" id="overview">
   <header class="hero">
     <div>
@@ -1525,6 +1532,7 @@ function newTab(name, title) {
     const h = s.querySelector('h2'); if (!h) return; const text = h.textContent, words = s.querySelector('.lead'); if (jump) jump.append(local(text, s.id));
     const a = local('#', s.id, 'anchor'); a.setAttribute('aria-label', 'Link to ' + text); h.append(a); entry(text, 'Section · ' + title, words ? words.textContent : '', '#' + s.id);
   });
+  const out = el('a', 'out', 'RV Bit on Substack ↗'); out.href = 'https://rvbit.substack.com/'; out.target = '_blank'; out.rel = 'noopener'; toc.append(out);
   return tab;
 }
 const stopAll = () => Object.values(TABS).forEach(t => t.stop());
@@ -1574,9 +1582,9 @@ addEventListener('keydown', e => { if ((e.key === '/' && !e.target.closest('inpu
 /* ---------- Format and theme: saved only when the reader chooses ---------- */
 function look(name) {
   if (name === 'simple') document.documentElement.dataset.look = 'simple'; else delete document.documentElement.dataset.look;
-  document.querySelectorAll('.look button').forEach(b => b.setAttribute('aria-pressed', b.dataset.look === name)); redraw.forEach(f => f());
+  const b = document.querySelector('.look'); b.title = name === 'simple' ? 'Switch to Hand-Drawn' : 'Switch to Simple'; b.setAttribute('aria-label', b.title); redraw.forEach(f => f());
 }
-document.querySelectorAll('.look button').forEach(b => b.onclick = () => { look(b.dataset.look); try { localStorage.setItem('look', b.dataset.look); } catch (e) {} });
+document.querySelector('.look').onclick = () => { const name = simple() ? 'hand' : 'simple'; look(name); try { localStorage.setItem('look', name); } catch (e) {} };
 document.querySelector('.toggle').onclick = () => {
   const root = document.documentElement, dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches, next = dark ? 'light' : 'dark';
   root.dataset.theme = next; try { localStorage.setItem('theme', next); } catch (e) {}
