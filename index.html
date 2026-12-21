@@ -258,9 +258,11 @@ section h3[id], .versions > li { scroll-margin-top: 6rem; }
 .trio h3 a, .fresh a { color: inherit; text-decoration-color: var(--link); text-decoration-thickness: 1px; }
 .trio h3 a:hover, .fresh a:hover { color: var(--red); }
 .fresh { list-style: none; margin: 0; padding: 0; }
-.fresh li { display: grid; grid-template-columns: 5rem 6.4rem 7.5rem 1fr; gap: 0 1.2rem; align-items: center; padding: .6rem 0; border-top: 1px solid var(--line); }
+.fresh li { display: grid; grid-template-columns: 4.6rem 1fr; gap: 0 1.1rem; align-content: center; padding: .6rem 0; border-top: 1px solid var(--line); }
 .fresh svg { width: 100%; height: auto; }
-.fresh .d, .fresh .k { color: var(--muted); font-variant-numeric: tabular-nums; }
+.fresh li > svg { grid-row: 1 / span 2; align-self: center; }
+.fresh li > :not(svg) { grid-column: 2; }
+.fresh .d { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
 .fresh b { font-weight: 600; }
 .fresh .small { display: block; }
 .lessons { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem 2.6rem; }
@@ -274,9 +276,6 @@ section h3[id], .versions > li { scroll-margin-top: 6rem; }
   section h3[id], .versions > li, .rows > li { scroll-margin-top: 4rem; }
   .trio, .lessons { grid-template-columns: 1fr; }
   .trio .sketch > svg.art { width: 130px; margin: 0 0 .6rem; }
-  .fresh li { grid-template-columns: 4.4rem 1fr; gap: .1rem 1rem; align-items: start; }
-  .fresh li > svg { grid-row: 1 / span 3; }
-  .fresh li > :not(svg) { grid-column: 2; }
 }
 @media print { .tabs, .tools { display: none; } }
 .cards.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -377,10 +376,16 @@ section h3[id], .versions > li { scroll-margin-top: 6rem; }
 @media (max-width: 1279px) { #safety .stop, #voices .stop { min-height: 41rem; } }
 @media (max-width: 1000px) { #safety .stop, #voices .stop { min-height: 41rem; } }
 @media (max-width: 760px) { #safety .stop, #voices .stop { min-height: 56rem; } }
-/* Red accents: one pen stroke under each tab's title, and "you are here" marks (tab, section, filter, clock). Nothing else: keep red under 5% of the page. */
-h1::after { content: ""; display: block; width: 8.5rem; height: .9rem; margin-top: .35rem; background: var(--red); -webkit-mask: var(--stroke) left center / 100% 100% no-repeat; mask: var(--stroke) left center / 100% 100% no-repeat; }
+/* Red accents: one pen stroke under each tab's title and under two of its headings (class "pop"), and "you are here" marks (tab, section, filter, clock). Nothing else: keep red under 5% of the page. */
+h1::after, .pop::after { content: ""; display: block; width: 8.5rem; height: .9rem; margin-top: .35rem; background: var(--red); -webkit-mask: var(--stroke) left center / 100% 100% no-repeat; mask: var(--stroke) left center / 100% 100% no-repeat; }
 :root { --stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 136 14' preserveAspectRatio='none'%3E%3Cpath d='M3 8C30 3 78 2 132 5C92 5 52 8 24 12C58 9 88 9 112 10' fill='none' stroke='%230d1b2a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-:root[data-look="simple"] h1::after { width: 4rem; height: 3px; margin-top: .7rem; -webkit-mask: none; mask: none; }
+:root { --stroke-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 136 14' preserveAspectRatio='none'%3E%3Cpath d='M4 5C40 9 88 9 131 4C96 8 62 11 38 12' fill='none' stroke='%230d1b2a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.pop::after { width: 6rem; height: .7rem; margin-top: .15rem; }
+.pop.alt { --stroke: var(--stroke-2); }
+:root[data-look="simple"] :is(h1, .pop)::after { width: 4rem; height: 3px; margin-top: .7rem; -webkit-mask: none; mask: none; }
+:root[data-look="simple"] .pop::after { width: 2.6rem; margin-top: .45rem; }
+/* What's New: two columns on wide screens, so a busy week stays short */
+@media (min-width: 1001px) { .fresh { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.4rem; } }
 
 </style>
 </head>
@@ -427,8 +432,8 @@ h1::after { content: ""; display: block; width: 8.5rem; height: .9rem; margin-to
   </section>
 
   <section id="overview-whats-new" aria-labelledby="overview-h-new">
-    <h2 id="overview-h-new">What’s New</h2>
-    <p class="lead">The two newest entries from each timeline, as of 2026-12-20.</p>
+    <h2 id="overview-h-new" class="pop">What’s New</h2>
+    <p class="lead">Everything from the last seven days, and at least two entries of each kind, as of 2026-12-20.</p>
     <ul class="fresh" id="overview-fresh"></ul>
   </section>
 
@@ -440,7 +445,7 @@ h1::after { content: ""; display: block; width: 8.5rem; height: .9rem; margin-to
   </section>
 
   <section id="overview-the-big-picture" aria-labelledby="overview-h-big">
-    <h2 id="overview-h-big">The Big Picture</h2>
+    <h2 id="overview-h-big" class="pop alt">The Big Picture</h2>
     <p class="lead">Six things stand out when the timelines sit side by side.</p>
     <div class="lessons" id="overview-lessons"></div>
   </section>
@@ -484,7 +489,7 @@ h1::after { content: ""; display: block; width: 8.5rem; height: .9rem; margin-to
   </section>
 
   <section id="models-the-race" aria-labelledby="models-h-race">
-    <h2 id="models-h-race">The Race</h2>
+    <h2 id="models-h-race" class="pop">The Race</h2>
     <p class="lead">Each line is one lab’s best score so far on Epoch AI’s Capabilities Index (ECI), which blends many tests into one number. Move or tap on the chart to see the latest version from each lab at that moment.</p>
     <div class="labs" id="models-labs" role="group" aria-label="Highlight a lab"></div>
     <div class="chartbox" id="models-chartbox"><svg class="chart" id="models-chart" tabindex="0" role="slider" aria-valuemin="0" aria-label="Line chart of each lab’s best ECI score from 2023 to 2026. Use the arrow keys to move through time."></svg><div class="tip" id="models-tip" hidden></div></div>
@@ -502,7 +507,7 @@ h1::after { content: ""; display: block; width: 8.5rem; height: .9rem; margin-to
     <h3 id="models-latest-from-each-lab">Latest from Each Lab</h3>
     <p class="lead" style="margin:.4rem 0 0">The newest language model from each lab on 2026-12-20. The newest is not always the strongest, so the best score is shown too.</p>
     <div class="latest" id="models-latest"></div>
-    <h3 id="models-all-versions" style="margin-top:3rem">All 128 Versions, Newest First</h3>
+    <h3 id="models-all-versions" style="margin-top:3rem">All 129 Versions, Newest First</h3>
     <div class="labs" id="models-vpick" role="group" aria-label="Choose whose versions to list" style="margin-top:.6rem"></div>
     <div id="models-versions"></div>
   </section>
@@ -512,7 +517,7 @@ h1::after { content: ""; display: block; width: 8.5rem; height: .9rem; margin-to
     <p class="lead">A model is the engine. These are the cars: the apps, agents, tools and gadgets people use.</p>
     <h3 id="models-products-by-company">At a Glance</h3>
     <ul class="rows" id="models-glance"></ul>
-    <h3 id="models-all-products" style="margin-top:3rem">All 72 Launches, Newest First</h3>
+    <h3 id="models-all-products" style="margin-top:3rem">All 81 Launches, Newest First</h3>
     <div class="labs" id="models-ppick" role="group" aria-label="Choose whose products to list" style="margin-top:.6rem"></div>
     <div class="labs" id="models-kpick" role="group" aria-label="Choose a kind of product"></div>
     <div id="models-products"></div>
@@ -527,7 +532,7 @@ h1::after { content: ""; display: block; width: 8.5rem; height: .9rem; margin-to
   </section>
 
   <section id="models-prompts-to-harnesses" aria-labelledby="models-h-craft">
-    <h2 id="models-h-craft">From Prompts to Harnesses</h2>
+    <h2 id="models-h-craft" class="pop alt">From Prompts to Harnesses</h2>
     <p class="lead">As the models grew, so did the job of the people using them. Each step wraps around the one before and does not replace it. Tap a ring to open it.</p>
     <div class="labs" id="models-cpick" role="group" aria-label="Choose a way of working"></div>
     <div class="craft">
@@ -565,7 +570,7 @@ h1::after { content: ""; display: block; width: 8.5rem; height: .9rem; margin-to
   <header class="hero">
     <div>
       <h1>What AI Helped to Discover</h1>
-      <p class="intro">38 results from math, medicine and more where AI did a real part of the work. Some already run every day. Some are claims that experts are still untangling. Press play to go back in time.</p>
+      <p class="intro">45 results from math, medicine and more where AI did a real part of the work. Some already run every day. Some are claims that experts are still untangling. Press play to go back in time.</p>
     </div>
     <svg id="breakthroughs-hero" viewBox="0 0 240 180" aria-hidden="true"></svg>
   </header>
@@ -602,7 +607,7 @@ h1::after { content: ""; display: block; width: 8.5rem; height: .9rem; margin-to
   </section>
 
   <section id="breakthroughs-how-sure-is-it" aria-labelledby="breakthroughs-h-ai">
-    <h2 id="breakthroughs-h-ai">How Sure Is It?</h2>
+    <h2 id="breakthroughs-h-ai" class="pop">How Sure Is It?</h2>
     <p class="lead">A headline is not a result. Each entry carries the label that fits it best today. Tap one to list its entries.</p>
     <div class="cards four" id="breakthroughs-roles"></div>
   </section>
@@ -625,11 +630,11 @@ h1::after { content: ""; display: block; width: 8.5rem; height: .9rem; margin-to
   </section>
 
   <section id="breakthroughs-all-breakthroughs" aria-labelledby="breakthroughs-h-list">
-    <h2 id="breakthroughs-h-list">All Breakthroughs</h2>
+    <h2 id="breakthroughs-h-list" class="pop alt">All Breakthroughs</h2>
     <h3 id="breakthroughs-latest-four">The Latest Four</h3>
     <p class="lead" style="margin:.4rem 0 0">As known on 2026-12-20. New results can fall apart, so the labels may change.</p>
     <div class="latest" id="breakthroughs-latest"></div>
-    <h3 id="breakthroughs-full-list" style="margin-top:3rem">All 38, Newest First</h3>
+    <h3 id="breakthroughs-full-list" style="margin-top:3rem">All 45, Newest First</h3>
     <div class="labs" id="breakthroughs-vpick" role="group" aria-label="Filter by how sure the result is" style="margin-top:.6rem"></div>
     <div id="breakthroughs-versions"></div>
   </section>
@@ -654,7 +659,7 @@ h1::after { content: ""; display: block; width: 8.5rem; height: .9rem; margin-to
 <header class="hero">
     <div>
       <h1>When Things Got Hacked</h1>
-      <p class="intro">35 of the biggest AI and security incidents since 2025-01-01. Thieves took billions, a chatbot handed over other people’s accounts, and an AI broke out of its own exam. Press play to go back in time.</p>
+      <p class="intro">40 of the biggest AI and security incidents since 2025-01-01. Thieves took billions, a chatbot handed over other people’s accounts, and an AI broke out of its own exam. Press play to go back in time.</p>
     </div>
     <svg id="incidents-hero" viewBox="0 0 240 180" aria-hidden="true"></svg>
   </header>
@@ -703,7 +708,7 @@ h1::after { content: ""; display: block; width: 8.5rem; height: .9rem; margin-to
   </section>
 
   <section id="incidents-where-ai-comes-in" aria-labelledby="incidents-h-ai">
-    <h2 id="incidents-h-ai">Where Does AI Come In?</h2>
+    <h2 id="incidents-h-ai" class="pop">Where Does AI Come In?</h2>
     <p class="lead">AI can be the burglar’s tool, the open door, the house that gets robbed, or the burglar. Tap one to list its incidents.</p>
     <div class="cards" id="incidents-roles"></div>
   </section>
@@ -715,11 +720,11 @@ h1::after { content: ""; display: block; width: 8.5rem; height: .9rem; margin-to
   </section>
 
   <section id="incidents-all-incidents" aria-labelledby="incidents-h-list">
-    <h2 id="incidents-h-list">All Incidents</h2>
+    <h2 id="incidents-h-list" class="pop alt">All Incidents</h2>
     <h3 id="incidents-latest-four">The Latest Four</h3>
     <p class="lead" style="margin:.4rem 0 0">As known on 2026-12-20. These investigations are open, so the details may change.</p>
     <div class="latest" id="incidents-latest"></div>
-    <h3 id="incidents-full-list" style="margin-top:3rem">All 35, Newest First</h3>
+    <h3 id="incidents-full-list" style="margin-top:3rem">All 40, Newest First</h3>
     <div class="labs" id="incidents-vpick" role="group" aria-label="Filter by the part AI played" style="margin-top:.6rem"></div>
     <div id="incidents-versions"></div>
   </section>
@@ -745,7 +750,7 @@ h1::after { content: ""; display: block; width: 8.5rem; height: .9rem; margin-to
 <header class="hero">
     <div>
       <h1>Who Is Watching the Robots?</h1>
-      <p class="intro">36 steps to keep AI safe since 2025-09, from world leaders, the US government, other countries, states, cities and the AI labs themselves. Some are law. Many are only promises. Press play to go back in time.</p>
+      <p class="intro">40 steps to keep AI safe since 2025-09, from world leaders, the US government, other countries, states, cities and the AI labs themselves. Some are law. Many are only promises. Press play to go back in time.</p>
     </div>
     <svg id="safety-hero" viewBox="0 0 240 180" aria-hidden="true"></svg>
   </header>
@@ -782,7 +787,7 @@ h1::after { content: ""; display: block; width: 8.5rem; height: .9rem; margin-to
   </section>
 
   <section id="safety-how-firm-is-it" aria-labelledby="safety-h-ai">
-    <h2 id="safety-h-ai">How Firm Is It?</h2>
+    <h2 id="safety-h-ai" class="pop">How Firm Is It?</h2>
     <p class="lead">A law, a bill and a promise can sound the same in a headline. They are not. Tap one to list its steps.</p>
     <div class="cards" id="safety-roles"></div>
   </section>
@@ -805,11 +810,11 @@ h1::after { content: ""; display: block; width: 8.5rem; height: .9rem; margin-to
   </section>
 
   <section id="safety-all-steps" aria-labelledby="safety-h-list">
-    <h2 id="safety-h-list">All Safety Steps</h2>
+    <h2 id="safety-h-list" class="pop alt">All Safety Steps</h2>
     <h3 id="safety-latest-four">The Latest Four</h3>
     <p class="lead" style="margin:.4rem 0 0">As known on 2026-12-20. Laws and lawsuits move, so check the source.</p>
     <div class="latest" id="safety-latest"></div>
-    <h3 id="safety-full-list" style="margin-top:3rem">All 36, Newest First</h3>
+    <h3 id="safety-full-list" style="margin-top:3rem">All 40, Newest First</h3>
     <div class="labs" id="safety-vpick" role="group" aria-label="Filter by how firm the step is" style="margin-top:.6rem"></div>
     <div id="safety-versions"></div>
   </section>
@@ -839,7 +844,7 @@ h1::after { content: ""; display: block; width: 8.5rem; height: .9rem; margin-to
   <nav class="jump" id="voices-jump" aria-label="Sections"></nav>
 
   <section id="voices-where-they-stand" aria-labelledby="voices-h-ai">
-    <h2 id="voices-h-ai">Where They Stand</h2>
+    <h2 id="voices-h-ai" class="pop">Where They Stand</h2>
     <p class="lead">From “stop” to “keep going”. The label is our reading of one piece, not of the person. Tap one to list its pieces.</p>
     <div class="cards" id="voices-roles"></div>
   </section>
@@ -892,7 +897,7 @@ h1::after { content: ""; display: block; width: 8.5rem; height: .9rem; margin-to
   </section>
 
   <section id="voices-all-voices" aria-labelledby="voices-h-list">
-    <h2 id="voices-h-list">All Voices</h2>
+    <h2 id="voices-h-list" class="pop alt">All Voices</h2>
     <h3 id="voices-latest-four">The Latest Four</h3>
     <div class="latest" id="voices-latest"></div>
     <h3 id="voices-full-list" style="margin-top:3rem">All 24, Newest First</h3>
@@ -1015,6 +1020,7 @@ const MORE = [
  ['2026-10-07','Anthropic','Claude Haiku 5.5',['Quick, repetitive jobs such as summaries','Live customer support','Lowest price in the Claude family'],'Anthropic','https://www.anthropic.com/claude-haiku-5-5',[]],
  ['2026-11-12','Google','Gemini 4 Hydrogen',['Everyday coding and debugging','Interactive web pages','Four thinking levels'],'Google','https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-4-hydrogen/',[]],
  ['2026-12-18','Google','Gemini Helium',['Fast, low-cost coding','Multi-step workflows','Over 40% fewer output tokens than Hydrogen'],'Google','https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/',[]],
+ ['2026-12-16','Google','Gemini Titanium',['Finds and fixes security flaws','For approved defenders only'],'Google','https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/',[]],
  ['2026-10-15','Meta','Muse Spark Open',['Open weights that run on a Mac with 1 TB of memory','Complex coding and agent tasks','1 million tokens of context'],'TechCrunch','https://techcrunch.com/2026/10/15/meta-launches-an-open-weight-model-that-runs-on-macs/',[]],
  ['2026-11-09','Meta','Muse Ember',['Small and cheap','Repeated agent steps such as tool calls and routing','Reads long documents'],'Meta','https://research.meta.ai/blog/muse-ember',[]],
  ['2026-12-08','Meta','Muse Ember 1.1',['Better agents, coding and image work than Ember','About half the cost per task'],'Meta','https://research.meta.ai/blog/muse-ember-1-1',[]],
@@ -1112,7 +1118,7 @@ const ART = {
   clock: ['Claude Sonnet 4.5','Muse Spark 1.3','Grok 4.6','Grok 4.7','Qwen3.7-Max'], tag: ['o1-mini','GPT-6 Sol and Luna','Claude Opus 5.5','Claude Haiku 5.5','Gemini Helium','Gemini 3.8 Flash','Mistral Medium 3','Muse Ember 1.1'],
   exam: ['Claude Opus 5','Gemini 1.5 Pro (Sept 2024)'], think: ['Gemini 3.1 Pro','Grok 3 and Grok 3 mini','QwQ-32B','Qwen3-235B Thinking (July 2025)'], page: ['Claude 3.5 Sonnet','Gemini 2.0 Pro'], eye: ['Gemini 4 Argon','Llama 4 Scout and Maverick','Qwen3.5','Qwen3.8-Max','DeepSeek-V4.1-Flash'],
   llama: ['Llama 3'], laptop: ['Muse Spark Open','Muse Glimmer 1.5','Qwen4-35B-A3B'], whale: ['DeepSeek-V4-Flash-0731','DeepSeek-V4-Pro-0813'], game: ['DeepSeek-V4.1-Flash-1017'], cursor: ['DeepSeek-V4.1-Flash-1214'],
-  globe: ['Qwen2','Mistral Large 2'], lantern: ['Qwen-14B','Qwen2.5-Max'], wind: ['Mixtral 8x7B'], shield: ['Mistral Large 4']
+  globe: ['Qwen2','Mistral Large 2'], lantern: ['Qwen-14B','Qwen2.5-Max'], wind: ['Mixtral 8x7B'], shield: ['Mistral Large 4','Gemini Titanium']
 };
 
 /* How people work with the models: [name, when, question, plain words, kitchen picture, example, [dated steps: date, text, source, url]] */
@@ -1151,6 +1157,8 @@ const PRODUCTS = [
  ['2026-11-13','OpenAI','ChatGPT Wallet','Personal Agents',['Lets an agent pay for you','Hides your card details from the agent','Security check on every purchase'],'OpenAI','https://openai.com/index/introducing-chatgpt-wallet/'],
  ['2026-12-14','OpenAI','Skydive','Personal Agents',['Runs your computer by voice or typing','You watch it work and can step in'],'OpenAI','https://openai.com/index/meet-skydive/'],
 
+ ['2026-12-18','OpenAI','Live Video in ChatGPT Voice','Chat and Search',['Listens, talks and watches at the same time','Show it your camera or phone screen','Video is for paid plans'],'OpenAI','https://openai.com/index/introducing-gpt-live-1-2'],
+
  ['2023-03-14','Anthropic','Claude','Chat and Search',['AI assistant for writing, questions and code','Two versions: Claude and the faster Claude Instant'],'Anthropic','https://www.anthropic.com/news/introducing-claude'],
  ['2024-06-20','Anthropic','Artifacts','Research and Office Work',['Shows code, documents and web pages beside the chat','Edit and build on them'],'Anthropic','https://www.anthropic.com/news/claude-3-5-sonnet'],
  ['2024-06-25','Anthropic','Projects','Research and Office Work',['Keeps files and chats for one job together','Share good chats with teammates'],'Anthropic','https://www.anthropic.com/news/projects'],
@@ -1165,6 +1173,8 @@ const PRODUCTS = [
  ['2026-06-23','Anthropic','Claude Tag','Research and Office Work',['Tag @Claude in a Slack channel to hand over a task','Remembers the channel’s context'],'Anthropic','https://claude.com/changelog/claude-tag-beta'],
  ['2026-09-16','Anthropic','Claude Docs and Slides','Research and Office Work',['Write documents with Claude and your team','Build presentations from a template'],'Anthropic','https://claude.com/changelog/designs-decks-docs-in-any-conversation','on every plan since 2026-10-08.'],
  ['2026-10-21','Anthropic','Claude Duet','Personal Agents',['Brings you what needs attention','Keeps working when your devices are off','Waitlist, US first'],'Anthropic','https://claude.com/changelog/claude-duet-research-preview'],
+
+ ['2026-12-17','Anthropic','Live Translation in Claude','Chat and Search',['Two people share one phone and Claude translates out loud','50 languages','A test version, on paid plans'],'Anthropic','https://claude.com/changelog/claude-translates-face-to-face-conversations'],
 
  ['2023-03-21','Google','Bard','Chat and Search',['Google’s early AI chatbot'],'Google','https://blog.google/technology/ai/try-bard/','renamed Gemini on 2024-02-08.'],
  ['2023-07-12','Google','NotebookLM','Research and Office Work',['Answers from the documents you upload','Shows the quotes it used'],'Google','https://blog.google/technology/ai/notebooklm-google-ai/'],
@@ -1182,17 +1192,26 @@ const PRODUCTS = [
  ['2026-05-19','Google','Gemini Spark','Personal Agents',['Agent that works on your tasks around the clock','Testers first, then US Ultra subscribers'],'Google','https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/'],
  ['2026-12-14','Google','New Gemini Agent','Personal Agents',['Several tasks at once in one conversation','Morning brief and timely nudges','Free in four countries, checks before it acts'],'Google','https://gemini.google/release-notes/'],
 
+ ['2026-12-08','Google','Nano Banana 3','Pictures and Video',['Changes one object and leaves the rest alone','Splits a picture into layers','See-through backgrounds'],'Google','https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/'],
+ ['2026-12-15','Google','Lyria 4','Pictures and Video',['Writes songs, or builds on your own recording','Change one section or instrument at a time'],'Google','https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/'],
+ ['2026-12-16','Google','Gemini Live Duplex 1','Building Blocks',['Sees, listens and talks at the same time','For developers to try first'],'Google','https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/'],
+
  ['2023-09-27','Meta','Meta AI','Chat and Search',['Assistant inside WhatsApp, Messenger and Instagram','Live information and picture making'],'Meta','https://about.fb.com/news/2023/09/introducing-ai-powered-assistants-characters-and-creative-tools/'],
  ['2025-04-29','Meta','Meta AI App','Chat and Search',['Stand-alone app built around voice','Remembers your preferences'],'Meta','https://about.fb.com/news/2025/04/introducing-meta-ai-app-new-way-access-ai-assistant/'],
  ['2025-09-17','Meta','Meta Ray-Ban Display','Gadgets',['Glasses with a small color screen in view','Wristband that reads finger movements'],'Meta','https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/'],
  ['2025-09-25','Meta','Vibes','Pictures and Video',['A feed of short AI videos','Make your own or remix others'],'Meta','https://about.fb.com/news/2025/09/introducing-vibes-ai-videos/'],
  ['2026-09-08','Meta','Muse','Personal Agents',['Takes on tasks and long-term goals','Runs on its own secure cloud computer','Asks permission when needed'],'Meta','https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/'],
 
+ ['2026-12-16','Meta','Muse Video 2 and Muse Image 2','Pictures and Video',['Video clips of up to 30 seconds, with sound','Changes the look, camera or sound of your own clips'],'Meta','https://research.meta.ai/blog/muse-video2-and-image2'],
+ ['2026-12-17','Meta','Muse Realtime Voice','Building Blocks',['Lets developers give an AI agent a voice','Keeps talking while the work goes on behind it'],'Meta','https://research.meta.ai/blog/muse-realtime-voice'],
+
  ['2023-11-03','xAI','Grok','Chat and Search',['Chatbot with a joking tone','Live knowledge from X'],'xAI','https://x.ai/news/grok'],
  ['2024-12-09','xAI','Grok Image Generation','Pictures and Video',['Photo-like pictures','Follows text instructions closely'],'xAI','https://x.ai/news/grok-image-generation-release','followed by Grok Imagine.'],
  ['2025-02-19','xAI','DeepSearch','Research and Office Work',['Searches, weighs conflicting facts and writes a report'],'xAI','https://x.ai/news/grok-3'],
  ['2025-10-27','xAI','Grokipedia','Chat and Search',['Encyclopedia written by AI','Some entries adapted from Wikipedia'],'NBC News','https://www.nbcnews.com/tech/tech-news/elon-musk-launches-grokipedia-alternative-woke-wikipedia-rcna240171'],
  ['2026-05-25','xAI','Grok Build','Coding',['Coding agent in the terminal','Plan first, then approve the changes','Helper agents work in parallel'],'xAI','https://x.ai/news/grok-build-cli'],
+
+ ['2026-08-11','xAI','Grok Bot','Personal Agents',['AI “teammates”, each with a cloud computer','Sign in to your apps and finish jobs'],'xAI','https://x.ai/news/introducing-grok-bot'],
 
  ['2025-01-15','DeepSeek','DeepSeek App','Chat and Search',['Free chat app on iPhone and Android','Web search and file upload'],'DeepSeek','https://api-docs.deepseek.com/news/news250115'],
  ['2026-08-13','DeepSeek','DeepSeek Harness','Building Blocks',['Open-source kit for building and running agents','Every part is a plug-in'],'DeepSeek','https://github.com/deepseek-ai/deepseek-harness'],
@@ -1209,6 +1228,7 @@ const PRODUCTS = [
  ['2021-06-29','Microsoft','GitHub Copilot','Coding',['Suggests the next lines of code as you type'],'GitHub','https://github.blog/news-insights/product-news/introducing-github-copilot-ai-pair-programmer/'],
  ['2023-02-07','Microsoft','AI-Powered Bing','Chat and Search',['Search engine with a chatbot built in'],'Microsoft','https://blogs.microsoft.com/blog/2023/02/07/reinventing-search-with-a-new-ai-powered-microsoft-bing-and-edge-your-copilot-for-the-web/'],
  ['2023-11-01','Microsoft','Microsoft 365 Copilot','Research and Office Work',['AI inside the Microsoft 365 office apps','First for large companies'],'Microsoft','https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/microsoft-365-copilot-is-generally-available/3969331'],
+ ['2026-12-01','Amazon','Ergo','Building Blocks',['Amazon’s free-to-download model for coding and agents','Run it on your own computers or on Amazon’s'],'Amazon','https://www.aboutamazon.com/amazon-ergo'],
  ['2024-10-28','Apple','Apple Intelligence','Chat and Search',['Writing tools, photo clean-up and a more natural Siri','Built into iPhone, iPad and Mac'],'Apple','https://www.apple.com/newsroom/2024/10/apple-intelligence-is-available-today-on-iphone-ipad-and-mac/']
 ];
 
@@ -1268,10 +1288,15 @@ const INCIDENTS = [
  [4,'2026-09-01','IDScan.net','Your License for Sale','idcard','A dark web shop starts selling scans of driver’s licenses. The trail leads to a firm that checks IDs.',['Seller claimed over 153 million licenses','US and Canadian drivers','Intruders inside for five months'],'Tech and Schools','none','unknown','A Texas filing lists 13 million people. The seller’s number is not confirmed. The FBI is investigating.','Krebs on Security','https://krebsonsecurity.com/2026/09/fbi-probes-service-selling-153m-drivers-licenses/'],
  [5,'2026-10-29','Binance','The $6.3 Billion Drain','safe','Thieves empty the online wallets of the world’s largest crypto exchange, most of it in about 20 minutes.',['About $6.3 billion taken','Almost certainly the largest theft ever, says Elliptic','FBI blames North Korea, which denies it'],'Money','none','unknown','The US says that over $2.7 billion is frozen. Courts have cleared it to seize $1.2 billion of that.','Elliptic','https://www.elliptic.co/insights/binance-largest-hack-in-history/'],
  [5,'2026-11-16','Optimizely customers','Trusted Pages Turn Bad','cursor','Attackers slip bad code into a website testing tool. It then runs on the sites of well-known brands.',['178 organizations','CNN, Zoom, HSBC and Ikea among them','Aimed at card numbers and crypto'],'Many at Once','none','supplier','Mostly removed the same day. The investigation goes on.','TechTarget','https://www.techtarget.com/news/optimizely-supply-chain-attack-turns-trusted-scripts-against-178-orgs/874997/'],
+ [5,'2026-11-18','Allstate','Not in Good Hands','helpdesk','One of the biggest US insurers takes systems offline after attacks that it believes were driven by AI. Email, payments and quotes stop working.',['Trouble lasted into Thanksgiving week','Claims and roadside help kept going','Cause named only in December'],'Money','hint','unknown','Allstate says that it does not yet know the full scope. It does not expect a big hit to its finances.','Help Net Security','https://www.helpnetsecurity.com/2026/12/16/allstate-ai-driven-cyberattacks-outage/'],
  [5,'2026-11-20','FBI, CIA and US Treasury','A Bad Week in Washington','landmark','Break-ins surface at the FBI’s crime database, a CIA open-source system and a Treasury money-crime unit within days.',['CIA case: AI tool ARTEX suspected','CIA system was unclassified','No link between the cases reported'],'Government','hint','unknown','The FBI has not said who did it or what was taken.','Federal News Network','https://federalnewsnetwork.com/cybersecurity/2026/11/treasury-fincen-systems-latest-to-be-hit-by-cyber-incident/'],
+ [5,'2026-11-25','DoorDash','The Uninvited Delivery','basket','Attackers use automated AI tools to find a hole in DoorDash and take contact details of its users.',['Names, emails, phones and addresses','No passwords or card numbers, says DoorDash','Attackers probed for a month'],'Shops and Factories','tool','flaw','DoorDash has not said how many people are affected. The site Have I Been Pwned lists 274 million email addresses as allegedly taken.','BleepingComputer','https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/'],
  [5,'2026-12-02','Principal Financial','Locked Out of Retirement','piggy','One of the largest US retirement plan firms shuts its systems after an attack. Savers cannot reach their money.',['About 12 days offline','Its plans cover about 11.3 million people','Savings stayed invested'],'Money','hint','unknown','Main services back since 2026-12-15. Some customer data was probably exposed. The chief executive sees “signs that AI was involved”.','CNBC','https://www.cnbc.com/2026/12/16/principal-ceo-cyberattack-ai.html'],
  [5,'2026-12-06','LG Energy Solution','Fifteen Plants Stop','battery','One of the world’s top battery makers shuts down its network after an attack, and every plant stops.',['All 15 plants halted','Supplies Tesla, GM and Hyundai','All back by 2026-12-09'],'Shops and Factories','none','unknown','The company says it found no sign of data theft.','BleepingComputer','https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/'],
- [5,'2026-12-08','NASA and dozens more','AI Races the Patch','swarm','Two hackers with AI tools use a new Microsoft web server flaw, NemesIIS, before many agencies install the fix.',['NASA, Energy and the patent office named','Nearly 80 more agencies in the hackers’ own records','Flaw used within hours of details going public'],'Government','tool','flaw','NASA would not comment and Energy is investigating. Kentucky confirmed an attack.','Yahoo News on Reuters','https://www.yahoo.com/news/us/articles/nasa-energy-department-hit-ai-110302576.html']
+ [5,'2026-12-08','NASA and dozens more','AI Races the Patch','swarm','Two hackers with AI tools use a new Microsoft web server flaw, NemesIIS, before many agencies install the fix.',['NASA, Energy and the patent office named','Nearly 80 more agencies in the hackers’ own records','Flaw used within hours of details going public'],'Government','tool','flaw','NASA would not comment and Energy is investigating. Kentucky confirmed an attack. The Justice Department confirmed a break-in through the same flaw.','Yahoo News on Reuters','https://www.yahoo.com/news/us/articles/nasa-energy-department-hit-ai-110302576.html'],
+ [5,'2026-12-10','US Cyber Command','Hacking the Hackers','terminal','Foreign hackers go after the US military’s own cyber unit, reports say, perhaps with a copy of an AI hacking tool.',['Based on two unnamed sources','Links to the Chinese government suspected','The date is the day of the report'],'Government','hint','unknown','Not confirmed by the Pentagon. It is not clear what was reached, if anything.','Defense One','https://defenseone.com/threats/2026/12/cyber-command-defense-hackers/417726'],
+ [5,'2026-12-11','Maryland and other US states','No Check This Week','calendar','Attacks that officials link to AI tools hit unemployment websites in over a dozen states. Maryland declares an emergency.',['Maryland’s site taken offline','First state to declare an emergency over it','Can now call in National Guard cyber experts'],'Government','hint','unknown','Officials believe that AI tools helped. They have not said whether money or personal data was taken.','FOX 5 DC','https://www.fox5dc.com/news/maryland-declares-state-of-emergency-over-cyberattacks-unemployment-portal'],
+ [5,'2026-12-17','Orlen','Island Mode','turbine','Poland’s biggest fuel company cuts its main refinery off from its computer systems after an attack. Gas trading stops.',['The refinery kept running','A minister confirmed ransomware','Fuel depots back within a day'],'Power, Water, Travel','none','unknown','Orlen says that the attack came “likely from the East”. Nobody has been formally blamed.','The Next Web','https://thenextweb.com/news/orlen-cyberattack-plock-refinery-gas-trading']
 ];
 
 /* ---------- Industries and companies ----------
@@ -1313,7 +1338,12 @@ const INVOLVED = {
   'A Bad Week in Washington': [['Government'], [['FBI', 'hit'], ['CIA', 'hit'], ['US Treasury (FinCEN)', 'hit']]],
   'Locked Out of Retirement': [['Finance and Crypto'], [['Principal Financial', 'hit']]],
   'Fifteen Plants Stop': [['Manufacturing'], [['LG Energy Solution', 'hit']]],
-  'AI Races the Patch': [['Government'], [['Microsoft', 'path'], ['NASA', 'hit'], ['US Department of Energy', 'hit'], ['US Patent and Trademark Office', 'hit']]]
+  'AI Races the Patch': [['Government'], [['Microsoft', 'path'], ['NASA', 'hit'], ['US Department of Energy', 'hit'], ['US Patent and Trademark Office', 'hit'], ['US Department of Justice', 'hit']]],
+  'Not in Good Hands': [['Finance and Crypto'], [['Allstate', 'hit']]],
+  'Hacking the Hackers': [['Government'], [['US Cyber Command', 'hit']]],
+  'The Uninvited Delivery': [['Retail'], [['DoorDash', 'hit']]],
+  'No Check This Week': [['Government'], [['State of Maryland', 'hit']]],
+  'Island Mode': [['Energy and Water'], [['Orlen', 'hit']]]
 };
 
 return { CHAPTERS, ROLES, GROUPS, WAYS, INCIDENTS, PARTS, INVOLVED };
@@ -1379,7 +1409,14 @@ const BREAKTHROUGHS = [
  [6,'2026-10-26','OpenAI and Anthropic','Hard Problems, a Bit Less Hard','branches','Both labs say that their AI disproved a rule of thumb about how slow some computer puzzles must be.',['The exponential time hypothesis','Used in hundreds of papers','No effect on everyday software expected'],'Computing','open','prove','Three leading experts are organizing an outside review. No verdict yet in the sources used here.','OpenAI','https://openai.com/index/building-scientific-understanding-with-academic-communities/',['Computing','Math'],[['OpenAI','built'],['Anthropic','built']]],
  [6,'2026-11-17','Anthropic','Boiling a Black Hole','blackhole','Anthropic says that Claude finished a sum that physicists set up over 20 years ago, on how black holes form in a model universe.',['The switch to a black hole is sudden','A second problem solved as well','About model universes, not our own'],'Physics and Materials','early','prove','Shared as preprints. Anthropic says that a separate solution, also found with Claude, gives the same answer. It also says that a physicist, whom it does not name, checked the second problem.','Anthropic','https://www.anthropic.com/research/claude-black-hole-physics',['Physics'],[['Anthropic','built']]],
  [6,'2026-11-20','Levent Alpöge of Anthropic, with Claude','The Riddle of the Primes','zeta','An Anthropic mathematician says that he and Claude have proved the Riemann hypothesis: the most famous open question in math, from 1859.',['17 million lines of computer-checked logic','Lean’s own team confirmed the check','Later cut to a much shorter version'],'Math','open','prove','Not accepted yet: no full account that people can follow has been published in a journal. The Clay Institute’s rules ask for two years and broad agreement before any prize.','Clay Mathematics Institute','https://www.claymath.org/news/millennium-prize-problems-update/',['Math'],[['Anthropic','built']]],
- [6,'2026-12-08','University of Toronto and MIT','A Small World Past Neptune','dwarf','An astrophysics PhD student who had never searched for a dwarf planet points Claude at old public images and finds a possible dwarf planet.',['Hidden in the bright band of the Milky Way','Found by an MIT team at the same time','Seen in images from 2014'],'Space','early','search','A candidate, not yet an official dwarf planet.','Anthropic','https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data',['Space'],[['University of Toronto','did'],['MIT','did'],['Anthropic','built']]]
+ [6,'2026-12-01','Google DeepMind','Opening the Door to Tumors','cell','An AI model predicts which drugs make a hidden cancer visible to immune cells. Lab tests bear it out.',['Tested on thyroid cancer cells','Screened thousands of drugs on a computer first','The model, CellGemma, is free to download'],'Medicine','early','predict','Shown in cells in a dish, not in patients.','Google','https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/',['Medicine','Biology'],[['Google DeepMind','built']]],
+ [6,'2026-12-04','OpenAI','Spheres That Are Not Quite Spheres','globe','OpenAI says that its AI found strange four-dimensional spheres. If it is right, a famous guess about shapes, the smooth Poincaré conjecture, is false.',['Six papers','Two different ways to build them'],'Math','open','prove','OpenAI’s own claim. We found no outside check of it yet.','OpenAI on GitHub','https://github.com/openai/math/blob/main/history.md',['Math'],[['OpenAI','built']]],
+ [6,'2026-12-05','OpenAI and Anthropic','Cracks in the Internet’s Locks','keys','Both labs say that they found weak spots in some of the math that protects the internet while testing unreleased models.',['The NSA now wants new locks sooner','No immediate danger to the public, they say','Newer “post-quantum” locks are not affected'],'Computing','open','search','The labs have not said which locks are weak, so outsiders cannot check the claim.','OpenAI','https://openai.com/index/joint-statement-recent-advances-cryptography',['Computing','Math'],[['OpenAI','built'],['Anthropic','built']]],
+ [6,'2026-12-08','University of Toronto and MIT','A Small World Past Neptune','dwarf','An astrophysics PhD student who had never searched for a dwarf planet points Claude at old public images and finds a possible dwarf planet.',['Hidden in the bright band of the Milky Way','Found by an MIT team at the same time','Seen in images from 2014'],'Space','early','search','A candidate, not yet an official dwarf planet.','Anthropic','https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data',['Space'],[['University of Toronto','did'],['MIT','did'],['Anthropic','built']]],
+ [6,'2026-12-12','OpenAI, and a team using Claude','Two Proofs of abc','tablet','OpenAI publishes a proof of the abc conjecture, a famous number puzzle. So do an Anthropic mathematician and a colleague, with Claude.',['Open since 1985','Both passed a computer check at MIT','Two separate efforts'],'Math','open','prove','The check does not settle whether the computer version asks exactly the same question. Mathematicians have not reviewed the papers.','Andrew Sutherland, MIT','https://math.mit.edu/~drew/abc/',['Math'],[['OpenAI','built'],['Anthropic','built']]],
+ [6,'2026-12-14','OpenAI','The Banker’s Million','coins','OpenAI says that its AI has proved Beal’s conjecture, a puzzle about powers with a $1 million prize.',['The prize comes from a banker, Andrew Beal','A computer proof passed a check at MIT','A new route to Fermat’s Last Theorem too'],'Math','open','prove','The proof that the computer checked differs from the one in the paper. Mathematicians have not yet reviewed the paper.','OpenAI on GitHub','https://github.com/openai/math/blob/main/history.md',['Math'],[['OpenAI','built']]],
+ [6,'2026-12-17','Anthropic','Several Hundred Hunches','dna','Claude agents comb public gene data for two months. Anthropic publishes the best several hundred ideas and offers up to $100 million to test them.',['Strong hints, not confirmed facts','Early lab support for four','Scientists can apply for grants'],'Biology','open','idea','Almost none of it has been tested. Anthropic itself says that some “will undoubtedly prove false”, and it reports the four early results itself.','Anthropic','https://www.anthropic.com/conjectures',['Biology'],[['Anthropic','built']]],
+ [6,'2026-12-19','OpenAI','Nine Hundred Pages of Curves','bigbook','OpenAI says that its AI has proved the main part of the Birch and Swinnerton-Dyer conjecture, one of the seven $1 million Millennium problems.',['About which fractions solve a kind of equation','Main paper runs to about 900 pages','The full formula is still open'],'Math','open','prove','OpenAI has not named anyone outside who checked it. The prize needs two years of scrutiny.','The Next Web','https://thenextweb.com/news/openai-birch-swinnerton-dyer-rank-conjecture-proof',['Math'],[['OpenAI','built']]]
 ];
 
 return { CHAPTERS, ROLES, GROUPS, WAYS, PARTS, BREAKTHROUGHS };
@@ -1435,6 +1472,7 @@ const SAFETY = [
  [3,'2026-09-25','New York City Council','The City Wants a Kill Switch','switch','The council’s speaker proposes that every AI system sold in New York City must have an off switch and pass an outside check.',['Outside check before any sale','A share of the fines for whistleblowers','People could sue AI companies'],'US Cities','asked','stop','Proposed. A hearing was set for 2026-10-05. We found no report that the package has passed.','Fortune','https://fortune.com/2026/09/25/new-york-city-council-speaker-ai-regulation-bills-openai-anthropic/',['New York City'],[['New York City','acts']]],
  [3,'2026-09-28','OpenAI','The Model That Stayed Home','box','OpenAI cancels GPT-6.1 Astra, which was due in October. It says that the model did not meet its safety bar.',['Fell short on staying within its limits','Unclear about what work it had done','Its sister model came out the next day'],'AI Labs','promise','stop','OpenAI’s own decision, based on its own tests.','Al Jazeera','https://aljazeera.com/economy/2026/9/29/openai-scraps-release-of-latest-ai-model-over-safety-concerns',['AI Labs'],[['OpenAI','acts']]],
  [3,'2026-09-29','The White House and AI companies','The White House Accord','medal','Six tech leaders sign a pact with President Trump. They promise inside controls, outside auditors and a board committee for AI safety.',['Google, Anthropic, Meta, OpenAI, Nvidia and xAI','Microsoft and Amazon joined in December','Trump calls it “morally binding”'],'US Government','promise','test','Voluntary. For the first six, plans are due by 2026-12-31 and minimum controls by 2027-01-31.','CNBC','https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html',['United States','AI Labs'],[['The White House','acts'],['Google','signed'],['Anthropic','signed'],['Meta','signed'],['OpenAI','signed'],['Nvidia','signed'],['xAI','signed'],['Microsoft','signed'],['Amazon','signed']]],
+ [3,'2026-10-04','The White House','The Super Intelligence Force','team','President Trump sets up a federal task force on AI. It must keep the US ahead and protect Americans.',['Led by the intelligence chief, Jay Clayton','Talks with companies, churches and the public','Uses Trump’s new name for AI'],'US Government','promise','light','Announced with few details. Its powers were not spelled out.','ABC7 News','https://abc7news.com/story/president-donald-trump-announces-creation-super-intelligence-force-ai-task/19907473/',['United States'],[['The White House','acts']]],
  [3,'2026-10-06','Oakland','Oakland Says Not Yet','sim','Oakland’s council votes to stop approving new data centers while it studies what they do to power, water and neighborhoods.',['Every member voted yes','First for 45 days, then for a full year','About buildings, not about how AI behaves'],'US Cities','law','slow','In force. In November the council extended it to a full year.','The Oaklandside','https://oaklandside.org/2026/10/07/oakland-data-center-moratorium-approved/',['Oakland'],[['City of Oakland','acts']]],
  [3,'2026-10-20','New York City','Get Me a Human','helpdesk','New York City proposes a rule against AI phone loops. Businesses would have to give customers an easy way to reach a person.',['Covers chatbots and automated calls','The city calls it a first for a US city','30 days for public comment'],'US Cities','asked','people','Proposed. The comment period has ended. We found no final rule.','New York City','https://www.nyc.gov/site/dca/news/072-26/mamdani-administration-proposes-ban-ai-customer-service-doom-loops',['New York City'],[['New York City','acts']]],
  [3,'2026-10-28','New York State','No Fake Friends for Kids','three','New York bans a dozen chatbot tricks for users under 18, such as pretending to be human.',['12 banned “companion” features','The state can sue','A court could shut a chatbot down'],'US States','soon','people','It starts on 2027-01-01.','News4JAX on AP','https://www.news4jax.com/business/2026/10/28/new-york-enacts-ban-on-unsafe-chatbot-behavior-with-kids-as-states-push-ai-regulation-boundaries/',['New York State'],[['State of New York','acts']]],
@@ -1446,7 +1484,10 @@ const SAFETY = [
  [4,'2026-12-11','California','Building the Off Switch','switch','Governor Newsom orders state agencies to get ready to shut down a dangerous AI, and to limit AI that builds better AI.',['Steps for an emergency shutdown','Measures for AI that improves itself','Prepares for laws not yet passed'],'US States','law','stop','The order counts for state agencies now. Power over the companies still needs new laws.','Governor of California','https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/',['California'],[['State of California','acts']]],
  [4,'2026-12-15','G20 leaders','The G20 Agrees to Be Careful','globe','Leaders of the G20 say that AI should be safe, secure and trustworthy. They call it “Super Intelligence”, as their US host does.',['Names risks such as cyberattacks','Each country follows its own laws','A footnote explains the name'],'World','promise','talk','A statement, not a treaty. The UK wants to agree on guardrails for AI when it hosts in 2027.','The White House','https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/',['World'],[['G20','acts']]],
  [4,'2026-12-16','Rhode Island, Kentucky, New Hampshire, New Mexico','Four States Go to Court','landmark','Four states sue nine AI companies. They want work on the most powerful AI to stop until an outside monitor approves it.',['OpenAI, Meta, Anthropic, Google and SpaceX sued','Four Chinese companies sued too','Asks for safety steps, not money'],'US States','asked','test','Just filed. Anthropic agrees on strong oversight but not with the suit. OpenAI points to steps it has taken.','PBS News on AP','https://www.pbs.org/newshour/nation/4-states-sue-ai-companies-for-more-safety-measures-before-high-risk-technology-is-released',['Rhode Island','Kentucky','New Hampshire','New Mexico'],[['OpenAI','sued'],['Meta','sued'],['Anthropic','sued'],['Google','sued'],['SpaceX','sued'],['DeepSeek','sued'],['Alibaba','sued'],['Moonshot AI','sued'],['Z.ai','sued']]],
- [4,'2026-12-17','US Senate','47 People and 44 Models','eye','Senators ask whether the small US office that tests AI can keep up. It is called CAISSI.',['44 models tested this year','Staff up from 23 to 47','33 of the tests came in the last six months'],'US Government','study','test','The budget is $11 million. A Senate bill would raise it to $25 million. Labs hand in their models only if they want to.','Federal News Network','https://federalnewsnetwork.com/artificial-intelligence/2026/12/senators-eye-more-funding-stronger-role-for-nist-ai-center/',['United States'],[['US Congress','acts'],['CAISSI','checks']]]
+ [4,'2026-12-16','US Federal Trade Commission','The Billion-Dollar Bedtime','coins','Google agrees to pay $1 billion. The US says that it switched on its Gemini chatbot for children without asking their parents.',['Largest penalty ever under the US children’s privacy law','Parents and schools can turn off AI in search','Covers children under 13'],'US Government','asked','people','A settlement. The order was still a proposal when it was announced.','KUTV','https://kutv.com/news/nation-world/google-settles-with-ftc-for-1b-allows-parents-schools-opt-out-of-ai-mode-for-children-gemini-chatbot-coppa-rrt',['United States'],[['US Federal Trade Commission','acts'],['Google','covered']]],
+ [4,'2026-12-16','House Democrats','A Bill of Rights, Minus the Bill','typewriter','The party that takes over the House in January wants a government review of the most powerful AI models before release.',['Ten points','Also wants a way to pause or shut down models','A House vote on it planned for early 2027'],'US Government','asked','test','A framework only. No bills came with it.','Roll Call','https://rollcall.com/2026/12/16/jeffries-unveils-democrats-ai-bill-of-rights-framework',['United States'],[['US Congress','acts']]],
+ [4,'2026-12-17','US Senate','47 People and 44 Models','eye','Senators ask whether the small US office that tests AI can keep up. It is called CAISSI.',['44 models tested this year','Staff up from 23 to 47','33 of the tests came in the last six months'],'US Government','study','test','The budget is $11 million. A Senate bill would raise it to $25 million. Labs hand in their models only if they want to.','Federal News Network','https://federalnewsnetwork.com/artificial-intelligence/2026/12/senators-eye-more-funding-stronger-role-for-nist-ai-center/',['United States'],[['US Congress','acts'],['CAISSI','checks']]],
+ [4,'2026-12-18','Anthropic','Claude Stops at Pretraining','switch','From its next Opus model on, Anthropic will block Claude from research on pretraining, the first stage of building a language model.',['Earlier Claude models can still help','Some honest research will be blocked too, it says','A quiet version in June weakened answers without telling users'],'AI Labs','promise','slow','Anthropic’s own choice. It keeps the skill for itself, because its internal models have no such limits. It calls the hidden June version “the wrong choice”.','Anthropic','https://www.anthropic.com/news/expanding-safeguards-ai-research',['AI Labs'],[['Anthropic','acts']]]
 ];
 
 return { CHAPTERS, ROLES, GROUPS, WAYS, PARTS, SAFETY };
@@ -1513,8 +1554,8 @@ return { CHAPTERS, ROLES, GROUPS, WAYS, PARTS, VOICES };
      The model led or changed the field, the breakthrough is marked used or checked, and no company gets all three.
    LESSONS: [title, text, [[link text, address]]]. Check every claim here against the data at each update. */
 const MONTHS = {
-  '2026-12': ['AI Takes the Mouse', 'OpenAI’s Skydive and DeepSeek’s newest model can both run a computer for you. OpenAI also took the top score on our chart. Attackers had AI tools too, and they reached a new flaw before many US agencies had fixed it. Four states sued nine AI companies over safety.',
-    'Skydive', ['DeepSeek-V4.1-Flash-1214', 'A Small World Past Neptune', 'AI Races the Patch', 'Four States Go to Court']]
+  '2026-12': ['AI Takes the Mouse', 'OpenAI’s Skydive and DeepSeek’s newest model can both run a computer for you. New voice models can watch, listen and talk at once. OpenAI took the top score on our chart, and says that it has solved several famous math puzzles. Computers have checked some of the proofs, but mathematicians have not reviewed the papers. Attackers had AI tools too, and they reached a new flaw before many US agencies had fixed it. Four states sued nine AI companies over safety.',
+    'Skydive', ['DeepSeek-V4.1-Flash-1214', 'Two Proofs of abc', 'AI Races the Patch', 'Four States Go to Court']]
 };
 const PICKS = {
   2020: ['GPT-3', 'The Shape of Proteins', null],
@@ -1941,7 +1982,7 @@ function list(pick, all) {
 
 /* Products: what people can use */
 const ITEMS = PRODUCTS.map(([date, lab, name, kind, caps, src, url, now]) => ({ date, lab, name, kind, caps, src, url, now, id: 'product-' + slug(lab + ' ' + name) })).sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
-const MAKERS = Object.keys(LABS).concat('Microsoft', 'Apple'); let maker = 'All', kind = 'All';
+const MAKERS = Object.keys(LABS).concat('Microsoft', 'Amazon', 'Apple'); let maker = 'All', kind = 'All';
 MAKERS.forEach(m => {
   const li = el('li'), a = el('div'), links = el('div', 'links'), mine = ITEMS.filter(p => p.lab === m); li.id = 'products-' + slug(m); a.append(el('strong', '', m), el('span', 'small', mine.length + (mine.length === 1 ? ' launch here' : ' launches here')));
   mine.forEach(p => { const s = el('span'); s.append(local(p.name, p.id), el('span', 'small', ' ' + p.date.slice(0, 7))); links.append(s); }); li.append(a, links); $('glance').append(li);
@@ -2325,9 +2366,10 @@ eventTab('voices', 'Voices', Object.assign({}, VOICE_DATA, {
 (() => {
 const tab = newTab('overview', 'Overview'), $ = tab.$, named = name => NEWS.find(x => x.title === name);
 [['versions', 'model versions', 'models'], ['products', 'products', 'models-products-and-features'], ['breakthroughs', 'breakthroughs', 'breakthroughs'], ['incidents', 'incidents', 'incidents'], ['safety', 'safety steps', 'safety'], ['voices', 'voices', 'voices']].forEach(([k, text, id]) => { const a = local('', id); a.append(el('b', '', COUNTS[k]), text); $('counts').append(a); });
+const FRESH = ['Model', 'Product', 'Breakthrough', 'Incident', 'Safety step', 'Statement'], WEEK = new Date(Date.parse(UPDATED) - 7 * 864e5).toISOString().slice(0, 10);
 const TAB = { Model: 'models', Breakthrough: 'breakthroughs', Incident: 'incidents', 'Safety step': 'safety', Statement: 'voices' };
 const latestFirst = (a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
-$('fresh').append(...Object.keys(TAB).flatMap(k => NEWS.filter(x => x.kind === k).sort(latestFirst).slice(0, 2)).sort(latestFirst).map(x => { const li = el('li'), n = el('div'), b = el('b'); b.append(local(x.title, x.id)); n.append(b, el('span', 'small', x.who)); li.append(picture(x.art), el('div', 'd', x.date), el('div', 'k', x.kind), n); return li; }));
+$('fresh').append(...FRESH.flatMap(k => NEWS.filter(x => x.kind === k).sort(latestFirst).filter((x, i) => i < 2 || x.date >= WEEK)).sort(latestFirst).map(x => { const li = el('li'), n = el('div'), b = el('b'); b.append(local(x.title, x.id)); n.append(b, el('span', 'small', x.who)); li.append(picture(x.art), el('div', 'd', x.kind + ' · ' + x.date), n); return li; }));
 /* This month: one lead story, a few more, and the month in numbers */
 function month(m) {
   const [title, text, lead, more] = MONTHS[m], x = named(lead), box = el('div'), list = el('ul', 'also'), sums = el('p', 'small'), n = k => NEWS.filter(v => v.kind === k && v.date.startsWith(m)).length;
