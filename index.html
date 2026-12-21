@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Progression</title>
+<title>AI, Now What?</title>
 <meta name="description" content="A hand-drawn, playable record of AI models, breakthroughs, incidents, safety rules and leading voices, updated monthly.">
 <script>try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; if (localStorage.getItem('look') === 'simple') document.documentElement.dataset.look = 'simple'; } catch (e) {}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-358 -991 1612 1612'%3E%3Ccircle cx='448' cy='-185' r='806' fill='%230d1b2a'/%3E%3Cg transform='translate(0) scale(1 -1)'%3E%3Cpath fill='%23f5f3ee' d='M185 -26Q148 -26 125 -6Q102 13 102 46Q102 74 116 106Q130 138 144 169Q159 200 159 224Q159 247 144 262Q129 278 109 288Q87 233 60 182Q32 130 15 101L0 130Q14 156 37 204Q60 252 81 311Q71 321 71 338Q71 364 87 387Q103 410 118 410Q130 410 136 396Q141 383 141 378Q141 373 136 360Q132 347 130 341Q131 330 148 320Q164 309 185 295Q206 281 222 260Q238 239 238 207Q238 178 225 148Q212 118 199 92Q186 66 186 47Q186 33 194 28Q201 24 211 24Q235 24 261 38Q287 53 312 76Q337 99 356 124Q375 150 385 171L409 153Q390 110 354 68Q318 27 274 0Q230 -26 185 -26Z'/%3E%3Cpath fill='%23f5f3ee' transform='translate(363)' d='M74 -39Q37 -39 22 -6Q8 28 8 81Q8 92 9 120Q10 149 12 200Q13 230 18 241Q24 252 50 252Q74 252 78 242Q83 233 83 204Q83 174 80 140Q78 106 78 74Q78 43 81 28Q84 14 96 14Q114 14 135 34Q156 53 178 84Q199 114 218 150Q238 185 253 218Q255 286 269 309Q283 332 305 332Q330 332 339 316Q348 300 348 288Q348 273 340 261Q332 249 324 228Q316 207 316 164Q316 150 318 134Q321 117 330 106Q340 94 359 94Q379 94 398 110Q416 127 437 168L448 159Q425 104 396 82Q368 60 342 60Q309 60 288 86Q268 113 257 153Q233 108 202 64Q172 20 139 -10Q106 -39 74 -39Z'/%3E%3Cpath fill='%23d72638' transform='translate(773)' d='M72 -10Q48 -10 38 2Q28 15 28 28Q28 39 38 52Q48 64 63 72Q78 81 91 81Q102 81 113 74Q124 68 124 50Q124 42 118 28Q112 13 100 2Q89 -10 72 -10Z'/%3E%3C/g%3E%3C/svg%3E">
@@ -416,7 +416,7 @@ h1::after, .pop::after { content: ""; display: block; width: 8.5rem; height: .9r
 <div class="panel" id="overview">
   <header class="hero">
     <div>
-      <h1>AI Progression</h1>
+      <h1>AI, Now What?</h1>
       <p class="intro">How fast is AI moving, what has it helped to discover, what has gone wrong, and what is being done about it? One page, five timelines, updated every month.</p>
       <p class="small updated">Last updated <time datetime="2026-12-20">2026-12-20</time></p>
       <div class="counts" id="overview-counts"></div>
@@ -1888,7 +1888,7 @@ function showTab(name) {
   stopAll(); current = name;
   Object.values(TABS).forEach(t => { t.panel.hidden = t.name !== name; });
   byId('tabs').querySelectorAll('a').forEach(a => { if (a.getAttribute('href') === '#' + name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  document.title = (name === 'overview' ? '' : TABS[name].title + ' · ') + 'AI Progression';
+  document.title = (name === 'overview' ? '' : TABS[name].title + ' · ') + 'AI, Now What?';
   TABS[name].draw(); mark(); return true;
 }
 const visit = () => {
