@@ -1,6 +1,6 @@
 # RV on AI
 
-“AI, Now What?” is a hand-drawn, playable record of AI models, breakthroughs, incidents, safety steps and leading voices, updated monthly.
+“AI Progression: A Field Guide” is a hand-drawn, playable record of AI models, breakthroughs, incidents and outages, safety steps and leading voices, updated monthly.
 
 ## Goals
 - A public, monthly-updated record of where AI stands, at rvonai.com.
