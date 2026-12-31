@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Plane · Fun · RV on AI</title>
+<meta name="description" content="Keep a paper plane in the air and thread it through the gaps.">
+<link rel="canonical" href="https://rvonai.com/fun/paper-plane/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-358 -991 1612 1612'%3E%3Ccircle cx='448' cy='-185' r='806' fill='%230d1b2a'/%3E%3Cg transform='translate(0) scale(1 -1)'%3E%3Cpath fill='%23f5f3ee' d='M185 -26Q148 -26 125 -6Q102 13 102 46Q102 74 116 106Q130 138 144 169Q159 200 159 224Q159 247 144 262Q129 278 109 288Q87 233 60 182Q32 130 15 101L0 130Q14 156 37 204Q60 252 81 311Q71 321 71 338Q71 364 87 387Q103 410 118 410Q130 410 136 396Q141 383 141 378Q141 373 136 360Q132 347 130 341Q131 330 148 320Q164 309 185 295Q206 281 222 260Q238 239 238 207Q238 178 225 148Q212 118 199 92Q186 66 186 47Q186 33 194 28Q201 24 211 24Q235 24 261 38Q287 53 312 76Q337 99 356 124Q375 150 385 171L409 153Q390 110 354 68Q318 27 274 0Q230 -26 185 -26Z'/%3E%3Cpath fill='%23f5f3ee' transform='translate(363)' d='M74 -39Q37 -39 22 -6Q8 28 8 81Q8 92 9 120Q10 149 12 200Q13 230 18 241Q24 252 50 252Q74 252 78 242Q83 233 83 204Q83 174 80 140Q78 106 78 74Q78 43 81 28Q84 14 96 14Q114 14 135 34Q156 53 178 84Q199 114 218 150Q238 185 253 218Q255 286 269 309Q283 332 305 332Q330 332 339 316Q348 300 348 288Q348 273 340 261Q332 249 324 228Q316 207 316 164Q316 150 318 134Q321 117 330 106Q340 94 359 94Q379 94 398 110Q416 127 437 168L448 159Q425 104 396 82Q368 60 342 60Q309 60 288 86Q268 113 257 153Q233 108 202 64Q172 20 139 -10Q106 -39 74 -39Z'/%3E%3Cpath fill='%23d72638' transform='translate(773)' d='M72 -10Q48 -10 38 2Q28 15 28 28Q28 39 38 52Q48 64 63 72Q78 81 91 81Q102 81 113 74Q124 68 124 50Q124 42 118 28Q112 13 100 2Q89 -10 72 -10Z'/%3E%3C/g%3E%3C/svg%3E">
+<script>try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; if (localStorage.getItem('look') === 'simple') document.documentElement.dataset.look = 'simple'; } catch (e) {}</script>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/games.css">
+<link rel="alternate" type="application/rss+xml" title="RV on AI: Essays" href="../../feed.xml">
+</head>
+<body class="site-page">
+<div class="tools">
+<a class="home" href="../../" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5M6 9.8V20h4.5v-5.5h3V20H18V9.8"/></svg></a>
+<a class="home sub-icon" href="https://rvbit.substack.com/" target="_blank" rel="noopener" aria-label="RV Bit on Substack" title="RV Bit on Substack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14M5 8.5h14M5 12.5v7.5l7-4 7 4v-7.5z"/></svg></a>
+<button class="look" type="button">
+  <svg class="to-simple" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4l16 16zM8.5 15.5v-4l4 4z"/></svg>
+  <svg class="to-hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L16.6 4a2 2 0 0 1 2.9 0l.6.6a2 2 0 0 1 0 2.9L8.6 18.9zM14.6 6l3.4 3.4"/></svg>
+</button>
+<button class="toggle" type="button" aria-label="Switch between light and dark theme">
+  <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A9 9 0 0 1 9.5 3a9 9 0 1 0 11.5 11.5z"/></svg>
+  <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM4 5.4 5.4 4l2.8 2.8-1.4 1.4zM15.8 17.2l1.4-1.4L20 18.6 18.6 20zM4 18.6l2.8-2.8 1.4 1.4L5.4 20zM15.8 6.8 18.6 4 20 5.4l-2.8 2.8z"/></svg>
+</button>
+</div>
+<a class="logo" href="../../" aria-label="RV on AI: home" title="RV on AI"><svg viewBox="-358 -991 1612 1612" aria-hidden="true"><circle cx="448" cy="-185" r="806"/><g transform="translate(0) scale(1 -1)"><path class="ink" d="M185 -26Q148 -26 125 -6Q102 13 102 46Q102 74 116 106Q130 138 144 169Q159 200 159 224Q159 247 144 262Q129 278 109 288Q87 233 60 182Q32 130 15 101L0 130Q14 156 37 204Q60 252 81 311Q71 321 71 338Q71 364 87 387Q103 410 118 410Q130 410 136 396Q141 383 141 378Q141 373 136 360Q132 347 130 341Q131 330 148 320Q164 309 185 295Q206 281 222 260Q238 239 238 207Q238 178 225 148Q212 118 199 92Q186 66 186 47Q186 33 194 28Q201 24 211 24Q235 24 261 38Q287 53 312 76Q337 99 356 124Q375 150 385 171L409 153Q390 110 354 68Q318 27 274 0Q230 -26 185 -26Z"/><path class="ink" transform="translate(363)" d="M74 -39Q37 -39 22 -6Q8 28 8 81Q8 92 9 120Q10 149 12 200Q13 230 18 241Q24 252 50 252Q74 252 78 242Q83 233 83 204Q83 174 80 140Q78 106 78 74Q78 43 81 28Q84 14 96 14Q114 14 135 34Q156 53 178 84Q199 114 218 150Q238 185 253 218Q255 286 269 309Q283 332 305 332Q330 332 339 316Q348 300 348 288Q348 273 340 261Q332 249 324 228Q316 207 316 164Q316 150 318 134Q321 117 330 106Q340 94 359 94Q379 94 398 110Q416 127 437 168L448 159Q425 104 396 82Q368 60 342 60Q309 60 288 86Q268 113 257 153Q233 108 202 64Q172 20 139 -10Q106 -39 74 -39Z"/><path class="dot" transform="translate(773)" d="M72 -10Q48 -10 38 2Q28 15 28 28Q28 39 38 52Q48 64 63 72Q78 81 91 81Q102 81 113 74Q124 68 124 50Q124 42 118 28Q112 13 100 2Q89 -10 72 -10Z"/></g></svg><span>On AI <i>...</i></span></a>
+<main>
+<nav class="tabs" id="tabs" aria-label="Parts of this site"><a href="../../#overview">Overview</a><a href="../../#models">Models</a><a href="../../#breakthroughs">Breakthroughs</a><a href="../../#incidents">Incidents</a><a href="../../#safety">Safety</a><a href="../../#voices">Voices</a><a href="../../#signals">There Yet?</a><a href="../../essays/">Essays</a><a href="../../fun/" aria-current="page">Fun</a><a class="out" href="https://rvbit.substack.com/" target="_blank" rel="noopener">Substack <span aria-hidden="true">↗</span></a></nav>
+<nav class="toc" aria-label="On this page"><p>On This Page</p></nav>
+<article class="essay fun">
+<p class="back"><a href="../">← All games</a></p>
+<h1>Paper Plane</h1>
+<p class="lead">Keep a paper plane in the air and thread it through the gaps.</p>
+<div class="game" id="game"></div>
+<h2 id="how-to-play">How to Play</h2>
+<p>Tap, click or press Space to lift the plane. Each gap you pass is a point. Touch a wall or the ground and the flight ends.</p>
+</article>
+<script>
+'use strict';
+/* ---------- Shared by every game: elements, theme colors, best scores ---------- */
+const $game = document.getElementById('game');
+const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const svgMake = (tag, attrs) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+const button = (text, cls, onclick) => { const b = make('button', cls || 'btn', text); b.type = 'button'; b.onclick = onclick; return b; };
+/* Read the theme on every frame, so the light and dark switch works mid-game */
+const token = name => getComputedStyle(document.documentElement).getPropertyValue('--' + name).trim();
+const hand = () => getComputedStyle(document.documentElement).getPropertyValue('--hand').trim() || 'cursive';
+const best = {
+  get: slug => { try { return +localStorage.getItem('fun-' + slug + '-best') || 0; } catch (e) { return 0; } },
+  set: (slug, v) => { try { localStorage.setItem('fun-' + slug + '-best', String(v)); } catch (e) {} }
+};
+/* Key presses on the page, not in a button, link or field (the target can be the window itself) */
+const typing = e => e.target instanceof Element && !!e.target.closest('button, a, input');
+/* Mode buttons (Easy, Hard, Two Players): pressed state, like the tabs */
+function modes(list, start, onpick) {
+  const box = make('div', 'modes'); box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Choose who to play');
+  const press = k => [...box.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  list.forEach(([k, text]) => { const b = button(text, 'pick', () => { press(k); onpick(k); }); b.dataset.k = k; box.append(b); });
+  press(start); return box;
+}
+/* A canvas drawn at the screen's pixel density, in logical units w by h */
+function sharp(canvas, w, h) {
+  const r = Math.min(3, window.devicePixelRatio || 1); canvas.width = w * r; canvas.height = h * r;
+  const c = canvas.getContext('2d'); c.setTransform(r, 0, 0, r, 0, 0); return c;
+}
+
+/* ---------- Paper Plane: one button lifts the plane through gaps between walls ---------- */
+(() => {
+const SLUG = 'paper-plane', W = 360, H = 480, GROUND = H - 28, GAP = 140, WALL = 52, SPEED = 2.1, LIFT = -6.2, FALL = .34;
+const canvas = make('canvas'); canvas.tabIndex = 0; canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', 'Paper Plane. Press Space or tap to fly.');
+const status = make('p', 'status'), score = make('p', 'score');
+const actions = make('div', 'actions'); actions.append(button('Fly', 'btn main', () => { flap(); canvas.focus({ preventScroll: true }); }));
+$game.append(canvas, status, score, actions);
+let ctx = sharp(canvas, W, H), plane, walls, points, state = 'ready', last = 0, top = best.get(SLUG);
+
+function reset() { plane = { y: H / 2 - 40, v: 0 }; walls = []; points = 0; state = 'ready'; tell(); }
+function flap() {
+  if (state === 'over') { reset(); return; }
+  if (state === 'ready') { state = 'flying'; tell(); }
+  plane.v = LIFT;
+}
+const tell = () => {
+  status.textContent = state === 'ready' ? 'Tap, click or press Space to fly.' : state === 'over' ? 'Down after ' + points + (points === 1 ? ' gap.' : ' gaps.') + ' Tap to try again.' : '';
+  score.replaceChildren('Score ', make('b', '', String(points)), ' · Best ', make('b', '', String(top)));
+};
+function step() {
+  plane.v = Math.min(plane.v + FALL, 8); plane.y += plane.v;
+  if (!walls.length || walls[walls.length - 1].x < W - 190) walls.push({ x: W + 10, gap: 70 + Math.random() * (GROUND - GAP - 140), passed: false });
+  walls.forEach(w => { w.x -= SPEED; if (!w.passed && w.x + WALL < 70) { w.passed = true; points++; tell(); } });
+  walls = walls.filter(w => w.x > -WALL);
+  const hit = plane.y + 10 > GROUND || plane.y < -20 || walls.some(w => 70 + 16 > w.x && 70 - 18 < w.x + WALL && (plane.y - 8 < w.gap || plane.y + 8 > w.gap + GAP));
+  if (hit) { state = 'over'; if (points > top) { top = points; best.set(SLUG, top); } tell(); }
+}
+function draw() {
+  const ink = token('fg'), denim = token('link'), line = token('line'), card = token('card');
+  ctx.fillStyle = card; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = line; ctx.lineWidth = 1; ctx.setLineDash([1, 5]);
+  [120, 240, 360].forEach(y => { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }); ctx.setLineDash([]);
+  walls.forEach(w => { [[0, w.gap], [w.gap + GAP, GROUND]].forEach(([a, b]) => { ctx.fillStyle = denim; ctx.globalAlpha = .18; ctx.fillRect(w.x, a, WALL, b - a); ctx.globalAlpha = 1; ctx.strokeStyle = denim; ctx.lineWidth = 2; ctx.strokeRect(w.x + 1, a, WALL - 2, b - a); }); });
+  ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, GROUND + .5); ctx.lineTo(W, GROUND + .5); ctx.stroke();
+  /* The plane: two folded wings and a keel, tilted with its speed */
+  ctx.save(); ctx.translate(70, plane.y); ctx.rotate(Math.max(-.5, Math.min(.7, plane.v / 10)));
+  ctx.fillStyle = card; ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(-18, -10); ctx.lineTo(-10, 0); ctx.lineTo(-18, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(-10, 0); ctx.lineTo(-14, 6); ctx.stroke();
+  if (state === 'over') { ctx.fillStyle = token('red'); ctx.beginPath(); ctx.arc(18, 0, 4, 0, 7); ctx.fill(); }
+  ctx.restore();
+  ctx.fillStyle = ink; ctx.font = '400 40px ' + hand(); ctx.textAlign = 'center'; ctx.fillText(String(points), W / 2, 60);
+}
+/* A fixed step of 60 a second, whatever the screen's refresh rate */
+function frame(t) {
+  if (!last) last = t; let n = Math.min(5, Math.floor((t - last) / (1000 / 60)));
+  if (n > 0) last += n * (1000 / 60);
+  while (n-- > 0) if (state === 'flying') step();
+  draw(); requestAnimationFrame(frame);
+}
+addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'ArrowUp') && !typing(e)) { e.preventDefault(); flap(); } });
+canvas.addEventListener('pointerdown', e => { e.preventDefault(); flap(); });
+document.addEventListener('visibilitychange', () => { last = 0; });
+reset(); requestAnimationFrame(frame);
+})();
+</script>
+<p class="sign"><svg viewBox="40 -420 1350 470" role="img" aria-label="Signed, rv"><path transform="scale(1 -1)" d="M301 123Q278 123 243 134Q208 145 173 156Q138 166 113 166Q105 166 90 164Q75 163 59 159Q75 177 97 192Q119 208 145 208Q162 208 186 202Q211 196 238 188Q266 181 292 175Q317 169 335 169Q343 169 355 171Q367 173 394 177Q363 146 342 134Q320 123 301 123Z"/><g transform="translate(477) scale(1 -1)"><path d="M185 -26Q148 -26 125 -6Q102 13 102 46Q102 74 116 106Q130 138 144 169Q159 200 159 224Q159 247 144 262Q129 278 109 288Q87 233 60 182Q32 130 15 101L0 130Q14 156 37 204Q60 252 81 311Q71 321 71 338Q71 364 87 387Q103 410 118 410Q130 410 136 396Q141 383 141 378Q141 373 136 360Q132 347 130 341Q131 330 148 320Q164 309 185 295Q206 281 222 260Q238 239 238 207Q238 178 225 148Q212 118 199 92Q186 66 186 47Q186 33 194 28Q201 24 211 24Q235 24 261 38Q287 53 312 76Q337 99 356 124Q375 150 385 171L409 153Q390 110 354 68Q318 27 274 0Q230 -26 185 -26Z"/><path transform="translate(363)" d="M74 -39Q37 -39 22 -6Q8 28 8 81Q8 92 9 120Q10 149 12 200Q13 230 18 241Q24 252 50 252Q74 252 78 242Q83 233 83 204Q83 174 80 140Q78 106 78 74Q78 43 81 28Q84 14 96 14Q114 14 135 34Q156 53 178 84Q199 114 218 150Q238 185 253 218Q255 286 269 309Q283 332 305 332Q330 332 339 316Q348 300 348 288Q348 273 340 261Q332 249 324 228Q316 207 316 164Q316 150 318 134Q321 117 330 106Q340 94 359 94Q379 94 398 110Q416 127 437 168L448 159Q425 104 396 82Q368 60 342 60Q309 60 288 86Q268 113 257 153Q233 108 202 64Q172 20 139 -10Q106 -39 74 -39Z"/><path class="dot" transform="translate(773)" d="M72 -10Q48 -10 38 2Q28 15 28 28Q28 39 38 52Q48 64 63 72Q78 81 91 81Q102 81 113 74Q124 68 124 50Q124 42 118 28Q112 13 100 2Q89 -10 72 -10Z"/></g></svg></p>
+<footer class="foot">
+<span>© <span class="year">2026</span> RV · <a href="../../">rvonai.com</a> · <a href="../../feed.xml">RSS</a> · <span class="meta">Created <time datetime="2026-12-29">2026-12-29</time> · 39 words · 1 min read · Written with Claude Opus 5.5</span></span>
+<p class="fine">These games were written with Claude, an AI made by Anthropic. They run in your browser, keep only your best score and display choices on this device, and send nothing anywhere. Spotted a mistake? Write to <a href="mailto:rv@rvonai.com">rv@rvonai.com</a>.</p>
+</footer>
+</main>
+<script>
+'use strict';
+document.querySelectorAll('.foot .year').forEach(y => { y.textContent = new Date().getFullYear(); });
+document.querySelector('.toggle').onclick = () => { const r = document.documentElement, n = r.dataset.theme === 'dark' ? 'light' : 'dark'; r.dataset.theme = n; try { localStorage.setItem('theme', n); } catch (e) {} };
+document.querySelector('.look').onclick = () => { const r = document.documentElement, n = r.dataset.look === 'simple' ? 'hand' : 'simple'; if (n === 'simple') r.dataset.look = 'simple'; else delete r.dataset.look; try { localStorage.setItem('look', n); } catch (e) {} };
+/* Brief and Details: the address picks the part (#details, or any heading inside it) */
+const parts = [...document.querySelectorAll('.part')], picks = [...document.querySelectorAll('.parts .pick')], toc = document.querySelector('.toc');
+function show(name, target) {
+  if (!parts.length) return;
+  parts.forEach(p => { p.hidden = p.id !== name; }); picks.forEach(b => b.setAttribute('aria-pressed', b.dataset.k === name));
+  if (toc) { toc.querySelectorAll('a').forEach(a => a.remove()); document.getElementById(name).querySelectorAll('h2[id]').forEach(h => { const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent; toc.append(a); }); }
+  if (target) target.scrollIntoView(); else scrollTo(0, 0);
+}
+function visit() {
+  const id = decodeURIComponent(location.hash.slice(1)), t = id && document.getElementById(id), p = t && (t.classList.contains('part') ? t : t.closest('.part'));
+  show(p ? p.id : 'brief', p && t !== p ? t : null);
+}
+picks.forEach(b => b.onclick = () => { history.pushState(null, '', '#' + b.dataset.k); show(b.dataset.k); });
+addEventListener('hashchange', visit); visit();
+/* On phones the tab bar scrolls sideways: start it at the current tab */
+const bar = document.getElementById('tabs'), here = bar.querySelector('[aria-current]'); if (here && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = here.offsetLeft - (bar.clientWidth - here.offsetWidth) / 2;
+</script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four in a Row · Fun · RV on AI</title>
+<meta name="description" content="Drop pieces into seven columns and line up four before the computer does.">
+<link rel="canonical" href="https://rvonai.com/fun/four-in-a-row/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-358 -991 1612 1612'%3E%3Ccircle cx='448' cy='-185' r='806' fill='%230d1b2a'/%3E%3Cg transform='translate(0) scale(1 -1)'%3E%3Cpath fill='%23f5f3ee' d='M185 -26Q148 -26 125 -6Q102 13 102 46Q102 74 116 106Q130 138 144 169Q159 200 159 224Q159 247 144 262Q129 278 109 288Q87 233 60 182Q32 130 15 101L0 130Q14 156 37 204Q60 252 81 311Q71 321 71 338Q71 364 87 387Q103 410 118 410Q130 410 136 396Q141 383 141 378Q141 373 136 360Q132 347 130 341Q131 330 148 320Q164 309 185 295Q206 281 222 260Q238 239 238 207Q238 178 225 148Q212 118 199 92Q186 66 186 47Q186 33 194 28Q201 24 211 24Q235 24 261 38Q287 53 312 76Q337 99 356 124Q375 150 385 171L409 153Q390 110 354 68Q318 27 274 0Q230 -26 185 -26Z'/%3E%3Cpath fill='%23f5f3ee' transform='translate(363)' d='M74 -39Q37 -39 22 -6Q8 28 8 81Q8 92 9 120Q10 149 12 200Q13 230 18 241Q24 252 50 252Q74 252 78 242Q83 233 83 204Q83 174 80 140Q78 106 78 74Q78 43 81 28Q84 14 96 14Q114 14 135 34Q156 53 178 84Q199 114 218 150Q238 185 253 218Q255 286 269 309Q283 332 305 332Q330 332 339 316Q348 300 348 288Q348 273 340 261Q332 249 324 228Q316 207 316 164Q316 150 318 134Q321 117 330 106Q340 94 359 94Q379 94 398 110Q416 127 437 168L448 159Q425 104 396 82Q368 60 342 60Q309 60 288 86Q268 113 257 153Q233 108 202 64Q172 20 139 -10Q106 -39 74 -39Z'/%3E%3Cpath fill='%23d72638' transform='translate(773)' d='M72 -10Q48 -10 38 2Q28 15 28 28Q28 39 38 52Q48 64 63 72Q78 81 91 81Q102 81 113 74Q124 68 124 50Q124 42 118 28Q112 13 100 2Q89 -10 72 -10Z'/%3E%3C/g%3E%3C/svg%3E">
+<script>try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; if (localStorage.getItem('look') === 'simple') document.documentElement.dataset.look = 'simple'; } catch (e) {}</script>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/games.css">
+<link rel="alternate" type="application/rss+xml" title="RV on AI: Essays" href="../../feed.xml">
+</head>
+<body class="site-page">
+<div class="tools">
+<a class="home" href="../../" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5M6 9.8V20h4.5v-5.5h3V20H18V9.8"/></svg></a>
+<a class="home sub-icon" href="https://rvbit.substack.com/" target="_blank" rel="noopener" aria-label="RV Bit on Substack" title="RV Bit on Substack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14M5 8.5h14M5 12.5v7.5l7-4 7 4v-7.5z"/></svg></a>
+<button class="look" type="button">
+  <svg class="to-simple" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4l16 16zM8.5 15.5v-4l4 4z"/></svg>
+  <svg class="to-hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L16.6 4a2 2 0 0 1 2.9 0l.6.6a2 2 0 0 1 0 2.9L8.6 18.9zM14.6 6l3.4 3.4"/></svg>
+</button>
+<button class="toggle" type="button" aria-label="Switch between light and dark theme">
+  <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A9 9 0 0 1 9.5 3a9 9 0 1 0 11.5 11.5z"/></svg>
+  <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM4 5.4 5.4 4l2.8 2.8-1.4 1.4zM15.8 17.2l1.4-1.4L20 18.6 18.6 20zM4 18.6l2.8-2.8 1.4 1.4L5.4 20zM15.8 6.8 18.6 4 20 5.4l-2.8 2.8z"/></svg>
+</button>
+</div>
+<a class="logo" href="../../" aria-label="RV on AI: home" title="RV on AI"><svg viewBox="-358 -991 1612 1612" aria-hidden="true"><circle cx="448" cy="-185" r="806"/><g transform="translate(0) scale(1 -1)"><path class="ink" d="M185 -26Q148 -26 125 -6Q102 13 102 46Q102 74 116 106Q130 138 144 169Q159 200 159 224Q159 247 144 262Q129 278 109 288Q87 233 60 182Q32 130 15 101L0 130Q14 156 37 204Q60 252 81 311Q71 321 71 338Q71 364 87 387Q103 410 118 410Q130 410 136 396Q141 383 141 378Q141 373 136 360Q132 347 130 341Q131 330 148 320Q164 309 185 295Q206 281 222 260Q238 239 238 207Q238 178 225 148Q212 118 199 92Q186 66 186 47Q186 33 194 28Q201 24 211 24Q235 24 261 38Q287 53 312 76Q337 99 356 124Q375 150 385 171L409 153Q390 110 354 68Q318 27 274 0Q230 -26 185 -26Z"/><path class="ink" transform="translate(363)" d="M74 -39Q37 -39 22 -6Q8 28 8 81Q8 92 9 120Q10 149 12 200Q13 230 18 241Q24 252 50 252Q74 252 78 242Q83 233 83 204Q83 174 80 140Q78 106 78 74Q78 43 81 28Q84 14 96 14Q114 14 135 34Q156 53 178 84Q199 114 218 150Q238 185 253 218Q255 286 269 309Q283 332 305 332Q330 332 339 316Q348 300 348 288Q348 273 340 261Q332 249 324 228Q316 207 316 164Q316 150 318 134Q321 117 330 106Q340 94 359 94Q379 94 398 110Q416 127 437 168L448 159Q425 104 396 82Q368 60 342 60Q309 60 288 86Q268 113 257 153Q233 108 202 64Q172 20 139 -10Q106 -39 74 -39Z"/><path class="dot" transform="translate(773)" d="M72 -10Q48 -10 38 2Q28 15 28 28Q28 39 38 52Q48 64 63 72Q78 81 91 81Q102 81 113 74Q124 68 124 50Q124 42 118 28Q112 13 100 2Q89 -10 72 -10Z"/></g></svg><span>On AI <i>...</i></span></a>
+<main>
+<nav class="tabs" id="tabs" aria-label="Parts of this site"><a href="../../#overview">Overview</a><a href="../../#models">Models</a><a href="../../#breakthroughs">Breakthroughs</a><a href="../../#incidents">Incidents</a><a href="../../#safety">Safety</a><a href="../../#voices">Voices</a><a href="../../#signals">There Yet?</a><a href="../../essays/">Essays</a><a href="../../fun/" aria-current="page">Fun</a><a class="out" href="https://rvbit.substack.com/" target="_blank" rel="noopener">Substack <span aria-hidden="true">↗</span></a></nav>
+<nav class="toc" aria-label="On this page"><p>On This Page</p></nav>
+<article class="essay fun">
+<p class="back"><a href="../">← All games</a></p>
+<h1>Four in a Row</h1>
+<p class="lead">Drop pieces into seven columns and line up four before the computer does.</p>
+<div class="game" id="game"></div>
+<h2 id="how-to-play">How to Play</h2>
+<p>Tap a column, or use the arrow keys and Enter, to drop a piece. You are red, the computer is blue. Hard looks five moves ahead.</p>
+</article>
+<script>
+'use strict';
+/* ---------- Shared by every game: elements, theme colors, best scores ---------- */
+const $game = document.getElementById('game');
+const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const svgMake = (tag, attrs) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+const button = (text, cls, onclick) => { const b = make('button', cls || 'btn', text); b.type = 'button'; b.onclick = onclick; return b; };
+/* Read the theme on every frame, so the light and dark switch works mid-game */
+const token = name => getComputedStyle(document.documentElement).getPropertyValue('--' + name).trim();
+const hand = () => getComputedStyle(document.documentElement).getPropertyValue('--hand').trim() || 'cursive';
+const best = {
+  get: slug => { try { return +localStorage.getItem('fun-' + slug + '-best') || 0; } catch (e) { return 0; } },
+  set: (slug, v) => { try { localStorage.setItem('fun-' + slug + '-best', String(v)); } catch (e) {} }
+};
+/* Key presses on the page, not in a button, link or field (the target can be the window itself) */
+const typing = e => e.target instanceof Element && !!e.target.closest('button, a, input');
+/* Mode buttons (Easy, Hard, Two Players): pressed state, like the tabs */
+function modes(list, start, onpick) {
+  const box = make('div', 'modes'); box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Choose who to play');
+  const press = k => [...box.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  list.forEach(([k, text]) => { const b = button(text, 'pick', () => { press(k); onpick(k); }); b.dataset.k = k; box.append(b); });
+  press(start); return box;
+}
+/* A canvas drawn at the screen's pixel density, in logical units w by h */
+function sharp(canvas, w, h) {
+  const r = Math.min(3, window.devicePixelRatio || 1); canvas.width = w * r; canvas.height = h * r;
+  const c = canvas.getContext('2d'); c.setTransform(r, 0, 0, r, 0, 0); return c;
+}
+
+/* ---------- Four in a Row: seven columns, six rows; you are red, the computer (or a friend) blue; an ink ring and a card-colour dot mark the winning four ---------- */
+(() => {
+const W = 7, H = 6, ME = 1, IT = 2;
+let board, turn, over, mode = 'hard', focus = 3, line = null;
+const tally = { 1: 0, 2: 0, draw: 0 };
+const box = make('div', 'four'), svg = svgMake('svg', { viewBox: `0 0 ${W * 70} ${H * 70}`, role: 'img', 'aria-label': 'Board' }), cols = make('div', 'cols');
+const status = make('p', 'status'), score = make('p', 'score');
+const colButtons = [...Array(W)].map((_, c) => { const b = button('', '', () => play(c)); b.setAttribute('aria-label', 'Drop in column ' + (c + 1)); b.onfocus = () => { focus = c; }; cols.append(b); return b; });
+box.append(svg, cols);
+const bar = make('div', 'bar'); bar.append(modes([['easy', 'Easy'], ['hard', 'Hard'], ['friend', 'Two Players']], mode, k => { mode = k; tally[1] = tally[2] = tally.draw = 0; start(); }));
+const actions = make('div', 'actions'); actions.append(button('New Game', 'btn main', start));
+$game.append(bar, box, status, score, actions);
+cols.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); focus = (focus + (e.key === 'ArrowLeft' ? W - 1 : 1)) % W; colButtons[focus].focus(); }
+});
+
+const drop = (b, c) => { for (let r = H - 1; r >= 0; r--) if (!b[r][c]) return r; return -1; };
+const at = (b, r, c) => r >= 0 && r < H && c >= 0 && c < W ? b[r][c] : -1;
+function fours(b) {
+  const out = [];
+  for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) for (const [dr, dc] of [[0, 1], [1, 0], [1, 1], [1, -1]]) {
+    const cells = [0, 1, 2, 3].map(k => [r + dr * k, c + dc * k]); if (cells.every(([y, x]) => at(b, y, x) !== -1)) out.push(cells);
+  }
+  return out;
+}
+const WINDOWS = fours(Array.from({ length: H }, () => Array(W).fill(0)));
+const won = (b, p) => WINDOWS.find(w => w.every(([r, c]) => b[r][c] === p)) || null;
+/* How good a position is for the computer: count open windows, favour the middle column */
+function value(b) {
+  let s = 0;
+  for (let r = 0; r < H; r++) s += (b[r][3] === IT) * 3 - (b[r][3] === ME) * 3;
+  for (const w of WINDOWS) { const v = w.map(([r, c]) => b[r][c]), mine = v.filter(x => x === IT).length, theirs = v.filter(x => x === ME).length;
+    if (mine && theirs) continue; s += [0, 1, 4, 20][mine] || 0; s -= [0, 1, 5, 40][theirs] || 0; }
+  return s;
+}
+function search(b, depth, alpha, beta, me) {
+  if (won(b, IT)) return 100000 + depth; if (won(b, ME)) return -100000 - depth;
+  const moves = [3, 2, 4, 1, 5, 0, 6].filter(c => drop(b, c) >= 0); if (!moves.length || !depth) return value(b);
+  let top = me ? -Infinity : Infinity;
+  for (const c of moves) { const r = drop(b, c); b[r][c] = me ? IT : ME; const s = search(b, depth - 1, alpha, beta, !me); b[r][c] = 0;
+    if (me) { top = Math.max(top, s); alpha = Math.max(alpha, s); } else { top = Math.min(top, s); beta = Math.min(beta, s); } if (beta <= alpha) break; }
+  return top;
+}
+function computer() {
+  const moves = [3, 2, 4, 1, 5, 0, 6].filter(c => drop(board, c) >= 0), depth = mode === 'easy' ? 1 : 5;
+  if (mode === 'easy' && Math.random() < .35) return moves[Math.floor(Math.random() * moves.length)];
+  let pick = moves[0], top = -Infinity;
+  for (const c of moves) { const r = drop(board, c); board[r][c] = IT; const s = search(board, depth - 1, -Infinity, Infinity, false); board[r][c] = 0; if (s > top) { top = s; pick = c; } }
+  return pick;
+}
+function draw() {
+  svg.textContent = '';
+  svg.append(svgMake('rect', { x: 1, y: 1, width: W * 70 - 2, height: H * 70 - 2, fill: 'var(--card)', stroke: 'var(--fg)', 'stroke-width': 2 }));
+  for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) {
+    const v = board[r][c], hit = line && line.some(([y, x]) => y === r && x === c);
+    svg.append(svgMake('circle', { cx: c * 70 + 35, cy: r * 70 + 35, r: 26, fill: v === ME ? 'var(--red)' : v === IT ? 'var(--link)' : 'var(--bg)', stroke: hit ? 'var(--fg)' : v ? 'none' : 'var(--line)', 'stroke-width': hit ? 5 : 1.5 }));
+    if (hit) svg.append(svgMake('circle', { cx: c * 70 + 35, cy: r * 70 + 35, r: 8, fill: 'var(--card)' }));
+  }
+}
+const who = p => mode === 'friend' ? (p === ME ? 'Red' : 'Blue') : p === ME ? 'You' : 'The computer';
+function place(c) {
+  const r = drop(board, c); if (r < 0) return; board[r][c] = turn; line = won(board, turn);
+  if (line) { over = true; tally[turn]++; say(mode === 'friend' ? who(turn) + ' wins!' : turn === ME ? 'You win!' : 'The computer wins.'); }
+  else if (board[0].every(Boolean)) { over = true; tally.draw++; say('A draw: the board is full.'); }
+  else { turn = turn === ME ? IT : ME; say(mode === 'friend' ? who(turn) + ' to play.' : turn === ME ? 'Your move.' : 'Thinking…'); }
+  colButtons.forEach((b, k) => { b.disabled = over || drop(board, k) < 0; }); draw();
+}
+function play(c) {
+  if (over || (mode !== 'friend' && turn !== ME) || drop(board, c) < 0) return;
+  place(c);
+  if (!over && mode !== 'friend') setTimeout(() => { if (!over) place(computer()); }, 300);
+}
+const say = text => { status.textContent = text; score.replaceChildren(...(mode === 'friend' ? [['Red', tally[1]], ['Blue', tally[2]], ['Draws', tally.draw]] : [['You', tally[1]], ['Computer', tally[2]], ['Draws', tally.draw]]).flatMap(([k, v], j) => [j ? ' · ' : '', k + ' ', make('b', '', String(v))])); };
+function start() {
+  board = Array.from({ length: H }, () => Array(W).fill(0)); turn = ME; over = false; line = null;
+  colButtons.forEach(b => { b.disabled = false; }); draw(); say(mode === 'friend' ? 'Red to play.' : 'Your move. You are red.');
+}
+start();
+})();
+</script>
+<p class="sign"><svg viewBox="40 -420 1350 470" role="img" aria-label="Signed, rv"><path transform="scale(1 -1)" d="M301 123Q278 123 243 134Q208 145 173 156Q138 166 113 166Q105 166 90 164Q75 163 59 159Q75 177 97 192Q119 208 145 208Q162 208 186 202Q211 196 238 188Q266 181 292 175Q317 169 335 169Q343 169 355 171Q367 173 394 177Q363 146 342 134Q320 123 301 123Z"/><g transform="translate(477) scale(1 -1)"><path d="M185 -26Q148 -26 125 -6Q102 13 102 46Q102 74 116 106Q130 138 144 169Q159 200 159 224Q159 247 144 262Q129 278 109 288Q87 233 60 182Q32 130 15 101L0 130Q14 156 37 204Q60 252 81 311Q71 321 71 338Q71 364 87 387Q103 410 118 410Q130 410 136 396Q141 383 141 378Q141 373 136 360Q132 347 130 341Q131 330 148 320Q164 309 185 295Q206 281 222 260Q238 239 238 207Q238 178 225 148Q212 118 199 92Q186 66 186 47Q186 33 194 28Q201 24 211 24Q235 24 261 38Q287 53 312 76Q337 99 356 124Q375 150 385 171L409 153Q390 110 354 68Q318 27 274 0Q230 -26 185 -26Z"/><path transform="translate(363)" d="M74 -39Q37 -39 22 -6Q8 28 8 81Q8 92 9 120Q10 149 12 200Q13 230 18 241Q24 252 50 252Q74 252 78 242Q83 233 83 204Q83 174 80 140Q78 106 78 74Q78 43 81 28Q84 14 96 14Q114 14 135 34Q156 53 178 84Q199 114 218 150Q238 185 253 218Q255 286 269 309Q283 332 305 332Q330 332 339 316Q348 300 348 288Q348 273 340 261Q332 249 324 228Q316 207 316 164Q316 150 318 134Q321 117 330 106Q340 94 359 94Q379 94 398 110Q416 127 437 168L448 159Q425 104 396 82Q368 60 342 60Q309 60 288 86Q268 113 257 153Q233 108 202 64Q172 20 139 -10Q106 -39 74 -39Z"/><path class="dot" transform="translate(773)" d="M72 -10Q48 -10 38 2Q28 15 28 28Q28 39 38 52Q48 64 63 72Q78 81 91 81Q102 81 113 74Q124 68 124 50Q124 42 118 28Q112 13 100 2Q89 -10 72 -10Z"/></g></svg></p>
+<footer class="foot">
+<span>© <span class="year">2026</span> RV · <a href="../../">rvonai.com</a> · <a href="../../feed.xml">RSS</a> · <span class="meta">Created <time datetime="2026-12-29">2026-12-29</time> · 39 words · 1 min read · Written with Claude Opus 5.5</span></span>
+<p class="fine">These games were written with Claude, an AI made by Anthropic. They run in your browser, keep only your best score and display choices on this device, and send nothing anywhere. Spotted a mistake? Write to <a href="mailto:rv@rvonai.com">rv@rvonai.com</a>.</p>
+</footer>
+</main>
+<script>
+'use strict';
+document.querySelectorAll('.foot .year').forEach(y => { y.textContent = new Date().getFullYear(); });
+document.querySelector('.toggle').onclick = () => { const r = document.documentElement, n = r.dataset.theme === 'dark' ? 'light' : 'dark'; r.dataset.theme = n; try { localStorage.setItem('theme', n); } catch (e) {} };
+document.querySelector('.look').onclick = () => { const r = document.documentElement, n = r.dataset.look === 'simple' ? 'hand' : 'simple'; if (n === 'simple') r.dataset.look = 'simple'; else delete r.dataset.look; try { localStorage.setItem('look', n); } catch (e) {} };
+/* Brief and Details: the address picks the part (#details, or any heading inside it) */
+const parts = [...document.querySelectorAll('.part')], picks = [...document.querySelectorAll('.parts .pick')], toc = document.querySelector('.toc');
+function show(name, target) {
+  if (!parts.length) return;
+  parts.forEach(p => { p.hidden = p.id !== name; }); picks.forEach(b => b.setAttribute('aria-pressed', b.dataset.k === name));
+  if (toc) { toc.querySelectorAll('a').forEach(a => a.remove()); document.getElementById(name).querySelectorAll('h2[id]').forEach(h => { const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent; toc.append(a); }); }
+  if (target) target.scrollIntoView(); else scrollTo(0, 0);
+}
+function visit() {
+  const id = decodeURIComponent(location.hash.slice(1)), t = id && document.getElementById(id), p = t && (t.classList.contains('part') ? t : t.closest('.part'));
+  show(p ? p.id : 'brief', p && t !== p ? t : null);
+}
+picks.forEach(b => b.onclick = () => { history.pushState(null, '', '#' + b.dataset.k); show(b.dataset.k); });
+addEventListener('hashchange', visit); visit();
+/* On phones the tab bar scrolls sideways: start it at the current tab */
+const bar = document.getElementById('tabs'), here = bar.querySelector('[aria-current]'); if (here && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = here.offsetLeft - (bar.clientWidth - here.offsetWidth) / 2;
+</script>
+</body>
+</html>
