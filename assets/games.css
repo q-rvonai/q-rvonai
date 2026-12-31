@@ -37,6 +37,20 @@
 .pad [data-d=down] { grid-column: 2; grid-row: 2; }
 .pad [data-d=right] { grid-column: 3; grid-row: 2; }
 
-/* The Fun index */
-.games-list .play { font-family: var(--hand); }
 .ttt button:disabled, .four .cols button:disabled { opacity: 1; }
+
+/* The Fun index: one card per game, with its picture (source/art.mjs) */
+.game-cards { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin: 1.6rem 0 0; padding: 0; }
+.game-cards > li { display: flex; }
+.game-card { display: flex; flex-direction: column; gap: .35rem; width: 100%; padding: 1rem 1.1rem 1.1rem; background: var(--card); border: 1px solid var(--line); color: var(--fg); text-decoration: none; }
+.game-card svg.art { display: block; width: 100%; height: auto; margin: 0 0 .5rem; overflow: visible; }
+.game-card strong { font-family: var(--hand); font-weight: var(--heavy, 400); font-size: 1.25rem; line-height: 1.3; }
+.game-card .desc { font-size: .95rem; line-height: 1.5; color: var(--muted); }
+.game-card .play { margin-top: auto; padding-top: .4rem; font-family: var(--hand); font-size: 1.05rem; color: var(--link); }
+.game-card:hover { border-color: var(--red); }
+.game-card:hover strong, .game-card:hover .play { color: var(--red); }
+.art .simple { display: none; }
+:root[data-look="simple"] .art .hand { display: none; }
+:root[data-look="simple"] .art .simple { display: inline; }
+@media (max-width: 1000px) { .game-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .game-cards { grid-template-columns: 1fr; } .game-card svg.art { max-width: 280px; margin-inline: auto; } }
