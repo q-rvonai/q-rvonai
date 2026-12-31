@@ -14,7 +14,7 @@
 ## Status
 Live at https://rvonai.com (HTTPS, GitHub Pages; DNS at Squarespace), last published 2026-12-31 (home, Fun, essays page); updated monthly. Open items: `todos.md`, sections "wip-research · ai-odyssey", "· games" and each essay topic.
 
-- Every file here is built in wip-research (`./run.sh stage --public`), so do not edit it here.
+- Every file here is built in wip-research (`./run.sh stage`), so do not edit it here.
 - It uses [Rough.js](https://roughjs.com) (MIT) and the Virgil typeface (SIL Open Font License), both embedded. The letters of the rv. logo are outlines of Dancing Script Bold (SIL Open Font License).
 
 © 2026 RV · rvonai.com
